@@ -26,7 +26,7 @@ The CANserver is designed to plug and play easily under the passenger seat! Rais
 In the futre hopefully you will able to easily choose what data to display on your microDisplays. Until then, it must be hardcoded into the Arduino program. (stay tuned!)
 
 ### Hardware overview
-![CANserver Hardware](img/serverfeatures.jpg)
+![CANserver Hardware](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
 
 CANserver is based around a common ESP32 board that is powerful and easily programmed with Arduino.
 
@@ -72,7 +72,7 @@ The sketch requires several libraries to compile. Download the zip and install t
 
 When uploading your program via the USB port, once you see *Connecting...* **you must hold down the IO0 boot button** (to the right of the right of the USB cable) for ~2sec in order to start downloading.
 
-![Uploading](img/uploadingbutton.png)
+![Uploading](https://github.com/joshwardell/CANserver/raw/master/docs/img/uploadingbutton.png)
 
 ## PlatformIO over-the-air programming
 
