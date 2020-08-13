@@ -44,7 +44,11 @@ TODO
 
 **Logging**
 
-TODO
+The CANserver can log all CAN data at full speed to its SD card. Insert a microSD card when the CANserver is powered off then power back on.
+Log into the CANserver web interface and select the Logging page. There are two log options:
+* rawlog will save ALL can messages to the SD card, and grow in size VERY quickly
+* intervallog saves the last of each message once every five seconds, saving space
+Logs can be started by checking the log type and selecting save. 
 
 ## Hardware overview
 ![CANserver Hardware](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
