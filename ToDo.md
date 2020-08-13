@@ -5,6 +5,7 @@
 * Light SD card file browser
 * Backup of settings to SD if present
 * Incrementing log filename (or better yet date stamp)
+* Matrix message support
 * Support pushbutton POST to trigger events (like log start/stop, or display toggle)
 * Nicer setup and config of LEDs (Blink for BSD, blinkers, display warnings) and Relay (toggle off delay after XYZ)
 * Use of bargraphs instead of LEDs (for same reasons as above)
