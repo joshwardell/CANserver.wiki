@@ -53,6 +53,8 @@ Logs can be started by checking the log type and selecting Save. If data is rece
 Stop logs by unchecking and selecting Save.
 Next to each log is a button to download the log over the browser (slow transfer speed is normal) and a button to delete the file.
 
+Log files can be opened by [SavvyCAN](https://www.savvycan.com) for analysis or conversion to other log formats such as Vector ASC.
+
 ## Hardware overview
 ![CANserver Hardware](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
 
