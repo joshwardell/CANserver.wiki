@@ -1,8 +1,8 @@
-## CANserver Manual
+# CANserver Manual
 
 CANserver is intended to connect to a CAN network and transmit live data to a microDisplay, but has many more potential uses! It has a powerful ESP32 board with WiFi and Bluetooth and is Arduino programmable.
 
-### Installation
+## Installation
 
 CANserver should be connected to your CAN network with a supplied cable harness.
 
@@ -13,19 +13,40 @@ Use the OBD harness to connect to your car's built-in (2020+) OBD connector, or 
     https://www.gpstrackingamerica.com/?s=tesla
     https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en
 
-(need to add common PT signals)
-
 **Tesla chassis bus**
 
-The CANserver is designed to plug and play easily under the passenger seat! Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use the included double sized foam to mount the CANserver under the seat.
+The CANserver is designed to plug and play easily under the passenger seat! Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use the included double sized foam or a zip tie to mount the CANserver under the seat where it does not interfere with the seat moving.
 
-(add images, video, common signals)
+**[Watch the installation video here](https://www.youtube.com/watch?v=APzs6FwMl2E)**
 
-**Setup of data**
+## Configuration
 
-In the futre hopefully you will able to easily choose what data to display on your microDisplays. Until then, it must be hardcoded into the Arduino program. (stay tuned!)
+The CANserver can be setup and configured by connecting to its wifi network with a computer or phone and any web browser. When first connecting, the device will no longer be connected to the internet, but you can setup the CANserver to connect to your home wifi and then connect through your home network. If not installed in the car, you can plug the CANserver into any USB charger or port to power it.
 
-### Hardware overview
+**WiFi connection**
+
+1. Power the CANserver and connect your device to the _CANserver_ wifi SSID.
+2. Open a web browser and enter the URL _192.168.4.1_
+3. You should now see the CANserver status page with build and memory information.
+4. There are tabes for setup pages across the top. Select the Network tab.
+5. Enter the SSID and password of your home Wifi and select the Save button.
+6. After a minute, if needed reload the Network page and the top Status should hopefully show a green Connected and home IP address. Copy that IP.
+7. Disconnect from the CANserver wifi and connect to your home wifi.
+8. Enter the above IP address and you should now see the Status page of the CANserver through your home wifi
+
+**Display Setup**
+
+TODO
+
+**Analysis Setup**
+
+TODO
+
+**Logging**
+
+TODO
+
+## Hardware overview
 ![CANserver Hardware](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
 
 CANserver is based around a common ESP32 board that is powerful and easily programmed with Arduino.
@@ -41,7 +62,7 @@ There are two configuration resistor pads (these will be jumpers in the future).
 There is space to add your own pushbutton inputs, LED outputs, and I2C connector.
 
 
-## Arduino programming and configuration
+## Arduino flashing, programming, and configuration
 
 **Arduino Setup**
 
@@ -59,16 +80,32 @@ Under Boards, select Node32S
 
 You may need to install the [Silabs USB drivers](https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers)
 
+**Flashing firmware**
+
+If you are just flashing the complete firmware over USB, the above setup is enough and we can continue through the terminal/command prompt.
+
+1. Download the `initialflash.bin` file from the [latest release](https://github.com/joshwardell/CANserver/releases/).
+2. Open Arduino and plug the ESP32 on the CANserver into USB.
+3. Make note of the name of the USB interface to be used below. It is likely `/dev/cu.SLAB_USBtoUART`
+4. Exit Arduino and open a Terminal/Command Prompt to the location of your installflash.bin
+5. Execute the esptool installed in the Arduino packages directory to upload the bin file. Replace with appropriate esptool version and path, username, and USB port. **! This will erase previous code and settings !**
+
+`/Users/yourname/Library/Arduino15/packages/esp32/tools/esptool_py/2.6.1/esptool --chip esp32 --port "/dev/cu.SLAB_USBtoUART" --baud 921600 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 40m --flash_size detect 0x0 initialflash.bin`
+
+6. When you see Connecting... hold down the IO0 button to the right of the USB for a second to start flashing
+7. When complete the server should reboot and the blue light should flash slowly
+
 **Libraries**
 
-The sketch requires several libraries to compile. Download the zip and install these libraries:
+(To be updated)
+The Arduino sketch requires several libraries to compile. Download the zip and install these libraries:
 
 - ESPASyncWebServer from https://github.com/me-no-dev/ESPAsyncWebServer 
 - ASyncTCP from https://github.com/me-no-dev/AsyncTCP
 - esp32_can from https://github.com/collin80/esp32_can
 - can_common from https://github.com/collin80/can_common
 
-**Programming**
+**Arduino Programming**
 
 When uploading your program via the USB port, once you see *Connecting...* **you must hold down the IO0 boot button** (to the right of the right of the USB cable) for ~2sec in order to start downloading.
 
@@ -100,12 +137,12 @@ Install NodeJS on your system and run `cd ui-devserver && npm i && npm start`.
 
 You can now modify the web-based runtime for the project in `data/html`, `data/css` and `data/js`. The results will be available on `http://localhost:8080`when the development server is restarted. The devserver uses a simplified mock-API that simulates a very basic embedded environment. This is useful if you want to help improve the product but do not have embedded/C++ knowledge.
 
-**FAQ/etc**
+## FAQ/etc
 
 I laid out the board to accept two common ESP32 modules and to use commonly available parts. A few notes:
 
 - Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock)
-- A leg is purposely bent on the ESP32 board so it does not go into the socket. I found out the hard way that adding a 5v input there for the alternate board power is bad with 3.3V GPIO. (may add a jumper in the future rev)
-- 5mm LEDs on v1 are pointless as one conflicts with serial TX, and the other already exists on the module. (may move to other IO in future rev)
+- A leg is purposely bent on the ESP32 board so it does not go into the socket. I found out the hard way that adding a 5v input there for the alternate board power is bad with 3.3V GPIO. (fixed in future rev)
+- 5mm LEDs on v1 are pointless as one conflicts with serial TX, and the other already exists on the module. (moved to other IO in future rev)
 
-Jul 7, 2020
+Aug 12, 2020
