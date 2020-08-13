@@ -12,7 +12,8 @@
 * Show on-display alternatives if there are no LEDs (like we do for BSD)
 * Auto connect to LAN NAS or cloud server to dump logs etc
 * Support for many more vehicles with CAN (S, X, even Hondas...)
-* Better alphanumeric display and text mode integration/config
+* Better alphanumeric display, orientation, and text mode integration/config
+* Attempt to increase speed of log web download
 
 ### Phone apps
 * Set up CAN signals and displays from a phone app
