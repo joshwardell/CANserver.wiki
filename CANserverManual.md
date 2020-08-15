@@ -6,16 +6,13 @@ CANserver is intended to connect to a CAN network and transmit live data to a mi
 
 CANserver should be connected to your CAN network with a supplied cable harness.
 
-**Tesla powertrain bus**
+**Tesla 3/Y powertrain bus**
 
-Use the OBD harness to connect to your car's built-in (2020+) OBD connector, or you will need to buy a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. 
-
-    https://www.gpstrackingamerica.com/?s=tesla
-    https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en
+Use the included OBD harness to connect to your car's built-in (2020+) OBD connector, or you will need to buy a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/?s=tesla) and [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en).
 
 **Tesla chassis bus**
 
-The CANserver is designed to plug and play easily under the passenger seat! Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use the included double sized foam or a zip tie to mount the CANserver under the seat where it does not interfere with the seat moving.
+The CANserver is designed to plug and play easily under the passenger seat! Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use the included double sized foam or a zip tie to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this box is present before ordering, it may not be available on all vehicles.
 
 **[Watch the installation video here](https://www.youtube.com/watch?v=APzs6FwMl2E)**
 
@@ -36,11 +33,11 @@ The CANserver can be setup and configured by connecting to its wifi network with
 
 **Display Setup**
 
-TODO
+The Display Setup tab allows you to enter scripts to control the microDisplays connected to the CANserver. Select the display number from the dropdown, and enter/modify the script for the display in the windows. Scripting uses a subset of Lua so some simple math and programming operations can be performed before generating the string to command the display. See the [Display Scripting Wiki](https://github.com/joshwardell/CANserver/wiki/DisplayScripting) for detailed scripting and examples.
 
 **Analysis Setup**
 
-TODO
+The Analysis Setup tab allows you to enter the CAN messages and signals for the CANserver to monitor and process. You can manually enter all the parameters for each signal, you can also copy the parameters to an array to be documented elsewhere. At any time you can also paste a signal array into the web page to automatically add the signal. Signals should be obtained from a DBC file.
 
 **Logging**
 
@@ -122,22 +119,24 @@ When uploading your program via the USB port, once you see *Connecting...* **you
 
 ## PlatformIO over-the-air programming
 
-The code can now also be compiled and uploaded using PlaformIO https://platformio.org
+This section needs to be updated.
 
-In your terminal, insall using
+_The code can now also be compiled and uploaded using PlaformIO https://platformio.org_
 
-    brew install platformio
+_In your terminal, insall using_
+
+    _brew install platformio_
  
-The first time you compile you must be internet connected so that it can install the needed libraries.
-Afterwards, first power and connect your computer to the CANserver Wifi, then you can compile and upload new code with terminal command:
+_The first time you compile you must be internet connected so that it can install the needed libraries._
+_Afterwards, first power and connect your computer to the CANserver Wifi, then you can compile and upload new code with terminal command:_
 
-    pio run --target upload -e node32s_ota
+    _pio run --target upload -e node32s_ota_
 
-PlaformIO can also program over USB. First determine your USB port and update the platformio.ini if neccesary. Run terminal command:
+_PlaformIO can also program over USB. First determine your USB port and update the platformio.ini if neccesary. Run terminal command:_
 
-    pio run --target upload -e node32s
+    _pio run --target upload -e node32s_
 
-Remember to press the right IO0 button when you see "Connecting..."
+_Remember to press the right IO0 button when you see "Connecting..."_
 
 ## Developing on the web-based frontend without Arduino/C++
 
@@ -154,4 +153,4 @@ I laid out the board to accept two common ESP32 modules and to use commonly avai
 - A leg is purposely bent on the ESP32 board so it does not go into the socket. I found out the hard way that adding a 5v input there for the alternate board power is bad with 3.3V GPIO. (fixed in future rev)
 - 5mm LEDs on v1 are pointless as one conflicts with serial TX, and the other already exists on the module. (moved to other IO in future rev)
 
-Aug 12, 2020
+Aug 14, 2020
