@@ -6,7 +6,8 @@ TODO
 
 ### Advanced Battery info
 
-```if (CANServer_getAnalysisVar("DisplayOn") < 1) then
+```
+if (CANServer_getAnalysisVar("DisplayOn") < 1) then
     return "1m4s               t0b1000r"
 end
 
