@@ -59,3 +59,78 @@ return "65535c1s -BATTERY STATUS- " .. CANServer_getAnalysisVar("Range") .. "MI 
 ```
 
 Analysis signals:
+```
+
+{
+	"n": "EnergyRemaining",
+	"fid": 850,
+	"sb": 11,
+	"bl": 11,
+	"f": 0.1,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"v": 1
+}
+
+{
+	"n": "FullPackEnergy",
+	"fid": 850,
+	"sb": 0,
+	"bl": 11,
+	"f": 0.1,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"v": 1
+}
+
+{
+	"n": "FullPackEnergy",
+	"fid": 850,
+	"sb": 0,
+	"bl": 11,
+	"f": 0.1,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"v": 1
+}
+
+{
+	"n": "Range",
+	"fid": 826,
+	"sb": 0,
+	"bl": 10,
+	"f": 1,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"v": 1
+}
+
+{
+	"n": "battTempPct",
+	"fid": 658,
+	"sb": 50,
+	"bl": 8,
+	"f": 0.4,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"v": 1
+}
+
+{
+	"n": "uSOE",
+	"fid": 826,
+	"sb": 56,
+	"bl": 7,
+	"f": 1,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"v": 1
+}
+
+```
