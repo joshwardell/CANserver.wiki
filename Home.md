@@ -1,6 +1,10 @@
-Welcome to the CANserver wiki!
+## Welcome to the CANserver wiki!
 
-Index of documents here.
+Please be sure to read the [CANserver manual](https://github.com/joshwardell/CANserver/wiki/CANserverManual) and [microDisplay manual](https://github.com/joshwardell/CANserver/wiki/microDisplayManual) before ordering or development.
 
+* [Bus Comparison](https://github.com/joshwardell/CANserver/wiki/BusComparison) - popular messages and which Tesla 3/Y CAN bus they are on
+* [Display Commands](https://github.com/joshwardell/CANserver/wiki/DisplayCommands) - reference of strings to command mircoDisplays
+* [Display Scripting](https://github.com/joshwardell/CANserver/wiki/DisplayScripting) - reference for CANserver Lua scripting for displays, plus examples
+* [To Do](https://github.com/joshwardell/CANserver/wiki/ToDo) - list of tasks and features to implement
 
-8/20/2020
+8/14/2020
