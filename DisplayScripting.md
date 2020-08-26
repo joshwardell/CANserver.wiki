@@ -23,7 +23,85 @@ return "65535c" .. math.floor(battPowerKW * 10) .. "vWK  Bu" .. graphBattPower .
 
 Analysis signals:
 
+```
+{
+    "n": "BattVolts",
+    "fid": 306,
+    "sb": 0,
+    "bl": 16,
+    "f": 0.01,
+    "so": 0,
+    "s": false,
+    "bo": true,
+    "v": 1
+}
+{
+    "n": "BattAmps",
+    "fid": 306,
+    "sb": 16,
+    "bl": 16,
+    "f": -0.1,
+    "so": 0,
+    "s": true,
+    "bo": true,
+    "v": 1
+}
+```
 
+### Motor Torque(s)
+
+Rear Script:
+
+```
+if (CANServer_getAnalysisVar("DisplayOn") < 1) then
+    return "1m t0b1000r"
+end
+
+local rearTorque = CANServer_getAnalysisVar("RearTorque")
+local graphRearTorque = math.floor(math.min(math.max((24) * (rearTorque) / (400), -24), 24))
+
+return "65535c" .. math.floor(rearTorque * 10) .. "vMNu" .. graphRearTorque .. "b0m100r"
+```
+
+Front Script:
+
+```
+if (CANServer_getAnalysisVar("DisplayOn") < 1) then
+    return "1m t0b1000r"
+end
+
+local frontTorque = CANServer_getAnalysisVar("FrontTorque")
+local graphFrontTorque = math.floor(math.min(math.max((24) * (frontTorque) / (400), -24), 24))
+
+return "65535c" .. math.floor(frontTorque * 10) .. "vMNu" .. graphFrontTorque .. "b0m100r"
+```
+
+Analysis signals:
+
+```
+{
+    "n": "RearTorque",
+    "fid": 472,
+    "sb": 24,
+    "bl": 13,
+    "f": 0.25,
+    "so": 0,
+    "s": true,
+    "bo": true,
+    "v": 1
+}
+{
+    "n": "FrontTorque",
+    "fid": 469,
+    "sb": 24,
+    "bl": 13,
+    "f": 0.25,
+    "so": 0,
+    "s": true,
+    "bo": true,
+    "v": 1
+}
+```
 
 ### MPH/KPH speedometer with blind spot detection arrows
 
