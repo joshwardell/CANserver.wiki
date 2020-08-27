@@ -8,7 +8,7 @@ CANserver should be connected to your CAN network with a supplied cable harness.
 
 **Tesla 3/Y powertrain bus**
 
-Use the included OBD harness to connect to your car's built-in (2020+) OBD connector, or you will need to buy a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/?s=tesla) and [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en).
+Use the included OBD harness to connect to your car's built-in (2020+) OBD connector, or you will need to buy a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/) and [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en).
 
 **Tesla chassis bus**
 
