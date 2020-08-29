@@ -2,7 +2,7 @@
 
 Popular Model 3/Y CAN messages and signals, and which bus they are on.
 
-Updated with firmware 2020.24
+Updated with firmware 2020.24 - Tesla can and does change signals with each firmware update!
 
 ```
 V C ID  signals
