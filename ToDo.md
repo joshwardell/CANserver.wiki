@@ -1,10 +1,11 @@
 ## CANserver development TODO list
 
 ### ESP32 firmware
-* Dual bus support and detection (WIP)
+* Dual bus support
 * Light SD card file browser
 * Backup of settings to SD if present
 * Incrementing log filename (or better yet date stamp)
+* Customize log interval time
 * Matrix message support
 * Support pushbutton POST to trigger events (like log start/stop, or display toggle)
 * Nicer setup and config of LEDs (Blink for BSD, blinkers, display warnings) and Relay (toggle off delay after XYZ)
@@ -25,10 +26,9 @@
 * Software to process and graph logs easily (or maybe slight update to CANbusAnalyzer) with separation of messages per bus
 
 ### Documentation/web
-* Document popular display configurations
-* Document popular Tesla CAN signal config
-* Document popular signals and which bus they are on
+* Document more display and signal configurations
 * Cloud hosting and sharing of display configs
+* Web logged (and live?) data graphing
 
 ### Completed
 
