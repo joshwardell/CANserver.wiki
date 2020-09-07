@@ -22,10 +22,10 @@ The CANserver can be setup and configured by connecting to its wifi network with
 
 **WiFi connection**
 
-1. Power the CANserver and connect your device to the _CANserver_ wifi SSID.
+1. Power the CANserver via 12v or USB and connect your device to the _CANserver_ wifi SSID with password _JWcanServer2020_
 2. Open a web browser and enter the URL _192.168.4.1_
 3. You should now see the CANserver status page with build and memory information.
-4. There are tabes for setup pages across the top. Select the Network tab.
+4. There are tabs for setup pages across the top. Select the Network tab.
 5. Enter the SSID and password of your home Wifi and select the Save button.
 6. After a minute, if needed reload the Network page and the top Status should hopefully show a green Connected and home IP address. Copy that IP.
 7. Disconnect from the CANserver wifi and connect to your home wifi.
