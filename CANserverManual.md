@@ -4,21 +4,21 @@ CANserver is intended to connect to a CAN network and transmit live data to a mi
 
 ## Installation
 
-CANserver should be connected to your CAN network with a supplied cable harness.
+CANserver should be connected to your CAN network with a supplied cable harness. Use the Display Commands wiki to help choose which bus to connect to.
 
-**Tesla 3/Y powertrain bus**
+**Tesla 3/Y vehicle bus**
 
-Use the included OBD harness to connect to your car's built-in (2020+) OBD connector, or you will need to buy a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/) and [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en).
+Most Teslas will require a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/) and [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en). Unplug the car's console harness, plug the OBD adapter harness in between, then plug the CANServer into the ODB harness. The server and cables can be tucked underneath the opening under the console.
 
 **Tesla chassis bus**
 
-The CANserver is designed to plug and play easily under the passenger seat! Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use the included double sized foam or a zip tie to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this box is present before ordering, it may not be available on all vehicles.
+The CANserver is designed to plug and play easily under the passenger seat for data on the chassis bus. Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use a zip tie etc to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this box is present before ordering, it may not be available on all vehicles. If there is a problem with installation, you will get a passenger restraint error on the screen, double check connections.
 
 **[Watch the installation video here](https://www.youtube.com/watch?v=APzs6FwMl2E)**
 
 ## Configuration
 
-The CANserver can be setup and configured by connecting to its wifi network with a computer or phone and any web browser. When first connecting, the device will no longer be connected to the internet, but you can setup the CANserver to connect to your home wifi and then connect through your home network. If not installed in the car, you can plug the CANserver into any USB charger or port to power it.
+The CANserver can be setup and configured by connecting to its wifi network with a computer or phone and any web browser. When first connecting, the device will no longer be connected to the internet and may complain, but you can later set up the CANserver to connect to your home wifi and then connect through your home network. If not installed in the car, you can plug the CANserver into any USB charger or port to power it.
 
 **WiFi connection**
 
@@ -50,12 +50,12 @@ Logs can be started by checking the log type and selecting Save. If data is rece
 Stop logs by unchecking and selecting Save.
 Next to each log is a button to download the log over the browser (slow transfer speed is normal) and a button to delete the file.
 
-Log files can be opened by [SavvyCAN](https://www.savvycan.com) for analysis or conversion to other log formats such as Vector ASC.
+Log files can be opened by [SavvyCAN](https://www.savvycan.com) (select Candump log format) for analysis or conversion to other log formats such as Vector ASC.
 
 ## Hardware overview
 ![CANserver Hardware](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
 
-CANserver is based around a common ESP32 board that is powerful and easily programmed with Arduino.
+CANserver is based around a common ESP32 board that is powerful and custom programmed with Arduino.
 
 There are three 12v+CAN connections--the left and bottom are hardwired for pass-through, and the top's 12v line is after the power switch. These are designed to support various CAN harnesses, and options should be available for OBDII, Tesla Chassis, DB9, or make your own using the standard SIP pins or XPH connectors.
 
@@ -153,4 +153,4 @@ I laid out the board to accept two common ESP32 modules and to use commonly avai
 - A leg is purposely bent on the ESP32 board so it does not go into the socket. I found out the hard way that adding a 5v input there for the alternate board power is bad with 3.3V GPIO. (fixed in future rev)
 - 5mm LEDs on v1 are pointless as one conflicts with serial TX, and the other already exists on the module. (moved to other IO in future rev)
 
-Aug 14, 2020
+Sep 21, 2020
