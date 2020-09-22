@@ -1,6 +1,10 @@
+CANserver uses a simplified version of Lua scripting to process CAN data and send it to the microDisplays. This document contains documentation to write your own display scrips and several examples that can be copy/pasted into the Server web page. The Analysis signals (CAN messages) needed for each display script can also be copy and pasted into the Server Analysis page.
+
 ## Display scripting documentation
 
-TODO
+ToDo - document Lua scripting here.
+
+Refer to [official Lua documentation](https://www.lua.org/docs.html)
 
 ## Example display scripts
 
@@ -118,13 +122,16 @@ local graphBattPower = math.floor(math.min(math.max((24) * (battPowerKW) / (300)
 
 local bsr = CANServer_getAnalysisVar("BSR");
 local bsl = CANServer_getAnalysisVar("BSL");
+local bsd = 0;
 
-if (bsr > 0 and bsl > 0) then
-	return "3v63488c6m100r";
-elseif (bsr > 0 and bls == 0) then
-	return "2v63488c6m100r";
-elseif (bsr == 0 and bsl > 0) then
-	return "1v63488c6m100r";
+if (bsl == 1 or bsl == 2) then
+    bsd = 1;
+end
+if (bsr == 1 or bsr == 2) then
+    bsd = bsd + 2;
+end
+if (bsd > 0) then
+	return bsd .. "v63488c6m1000r";
 else 
 	local speedUnitText = "HMK"
 	local displaySpeed = CANServer_getAnalysisVar("VehSpeed")
