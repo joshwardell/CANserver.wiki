@@ -4,25 +4,29 @@ CANserver is intended to connect to a CAN network and transmit live data to a mi
 
 ## Installation
 
-CANserver should be connected to your CAN network with a supplied cable harness. Use the Display Commands wiki to help choose which bus to connect to.
+CANserver should be connected to your CAN network with a supplied cable harness and potentially a 3rd party harness. Use the [Bus Comparison wiki](https://github.com/joshwardell/CANserver/wiki/BusComparison) to help choose which bus to connect to.
 
 **Tesla 3/Y vehicle bus**
 
-Most Teslas will require a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/) and [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en). Unplug the car's console harness, plug the OBD adapter harness in between, then plug the CANServer into the ODB harness. The server and cables can be tucked underneath the opening under the console.
+Tesla's Vehicle bus has most motor, battery, and power data. Most Teslas will require a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/), [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en), and [AliExpress](https://www.aliexpress.com/wholesale?&SearchText=tesla+obd). Unplug the car's console harness, plug the OBD adapter harness in between, then plug the CANServer into the ODB harness. The server and cables can be tucked underneath the opening under the console.
 
 **Tesla chassis bus**
 
-The CANserver is designed to plug and play easily under the passenger seat for data on the chassis bus. Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use a zip tie etc to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this box is present before ordering, it may not be available on all vehicles. If there is a problem with installation, you will get a passenger restraint error on the screen, double check connections.
+The CANserver is designed to plug and play easily under the passenger seat for data on the chassis bus, which contains some UI and autopilot data. Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use a zip tie etc to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this box is present before ordering, it may not be available on all vehicles. If there is a problem with installation, you will get a passenger restraint error on the screen, double check connections.
 
 **[Watch the installation video here](https://www.youtube.com/watch?v=APzs6FwMl2E)**
 
+**Standard CAN DB9 connection**
+
+The CANserver is available with a standard CAN DB9 connector, with the same pinout as Vector's CAN connections. Pin 2-CANL, 7-CANH, 9-12V, 3-GND, 5-Shield, 1-CANBL, 8-CANBH 
+
 ## Configuration
 
-The CANserver can be setup and configured by connecting to its wifi network with a computer or phone and any web browser. When first connecting, the device will no longer be connected to the internet and may complain, but you can later set up the CANserver to connect to your home wifi and then connect through your home network. If not installed in the car, you can plug the CANserver into any USB charger or port to power it.
+The CANserver can be setup and configured by connecting to its wifi network with a computer or phone and any web browser. When first connecting, your device will no longer be connected to the internet and may complain, but you can later set up the CANserver to connect to your home wifi and then connect through your home network. If not installed in the car, you can plug the CANserver into any USB charger or port to power it with a microUSB cable.
 
 **WiFi connection**
 
-1. Power the CANserver via 12v or USB and connect your device to the _CANserver_ wifi SSID with password _JWcanServer2020_
+1. Power the CANserver via 12v (check on/off switch) or USB and connect your device to the _CANserver_ wifi SSID with password _JWcanServer2020_
 2. Open a web browser and enter the URL _192.168.4.1_
 3. You should now see the CANserver status page with build and memory information.
 4. There are tabs for setup pages across the top. Select the Network tab.
@@ -52,23 +56,32 @@ Next to each log is a button to download the log over the browser (slow transfer
 
 Log files can be opened by [SavvyCAN](https://www.savvycan.com) (select Candump log format) for analysis or conversion to other log formats such as Vector ASC.
 
+**Phone Apps**
+
+The CANserver emulates the Panda protocol and can therefore be used instead of a bluetooth OBD adapter with apps that support it such as [TesLAX](https://teslax.app). You must first connect to the CANserver wifi with your phone (as above), then configure the app to connect to 192.168.4.1
+
 ## Hardware overview
-![CANserver Hardware](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
 
-CANserver is based around a common ESP32 board that is powerful and custom programmed with Arduino.
+CANserver is based around a powerful common ESP32 board and has hardware to run off automotive 12 volts, a CAN network tranceiver (configured to only receive for safety), connectors for various CAN connections, and a microSD card slot. The latest v2 board can optionally support a second CANbus and read from two busses simultaneously. A power switch disconnects the rest of the CANserver from 12v power (as well as the switched CAN output power). The case is secured with four small phillips screws which can be removed to open and make connections.
 
-There are three 12v+CAN connections--the left and bottom are hardwired for pass-through, and the top's 12v line is after the power switch. These are designed to support various CAN harnesses, and options should be available for OBDII, Tesla Chassis, DB9, or make your own using the standard SIP pins or XPH connectors.
+**CANserver V2**
 
-After the power switch, there is a 7-30v to 5v switching regulator powering the rest of the board.
+![CANserver V2](https://github.com/joshwardell/CANserver/raw/master/docs/img/server2features.jpg)
 
-Next there is a CAN tranceiver, which is pulled high in hardware as shipped to disable transmission for customer confidence that this system can not negatively affect their vehicle. Enabling transmission can be dangerous and the user accepts all responsibility.
+Version two of the CANserver board adds support for an optional second CAN bus daughter card, a push/pull microSD slot, 3.3V IO, and various fixes. The top-right IO15 and G pins can be jumped to configure as CANServer2. Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock)
 
-There are two configuration resistor pads (these will be jumpers in the future). RIO15 is used to configure as "CANServer2" SSID at startup so that two CANservers can be installed on two different CANbusses simultaneously. The second pad is for future use.
+**CANserver V1** 
 
-There is space to add your own pushbutton inputs, LED outputs, and I2C connector.
+![CANserver V1](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
+
+The first version of the CANserver board was designed to suport a number of different CAN harnesses and connections, as well as other expansion. There are two configuration resistor pads; RIO15 is used to configure as "CANServer2" SSID at startup so that two CANservers can be installed on two different CANbusses simultaneously. There is space to add your own pushbutton inputs, LED outputs, and I2C connector.
+
+The microSD slot is the older hinge type. It may be easier to remove the ESP32 board. The top metal must be slid inward to unlock, then hinge upward. Place the microSD card in the slot, making sure it is properly aligned. Close the hinge, then slide it back outward to lock.
+
+Note a leg is purposely bent on the ESP32 board so it does not go into the socket. I found out the hard way that adding a 5v input there for the alternate board power is bad with 3.3V GPIO. Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock)
 
 
-## Arduino flashing, programming, and configuration
+## Software flashing, programming, and configuration
 
 **Arduino Setup**
 
@@ -103,7 +116,6 @@ If you are just flashing the complete firmware over USB, the above setup is enou
 
 **Libraries**
 
-(To be updated)
 The Arduino sketch requires several libraries to compile. Download the zip and install these libraries:
 
 - ESPASyncWebServer from https://github.com/me-no-dev/ESPAsyncWebServer 
@@ -145,12 +157,5 @@ Install NodeJS on your system and run `cd ui-devserver && npm i && npm start`.
 
 You can now modify the web-based runtime for the project in `data/html`, `data/css` and `data/js`. The results will be available on `http://localhost:8080`when the development server is restarted. The devserver uses a simplified mock-API that simulates a very basic embedded environment. This is useful if you want to help improve the product but do not have embedded/C++ knowledge.
 
-## FAQ/etc
 
-I laid out the board to accept two common ESP32 modules and to use commonly available parts. A few notes:
-
-- Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock)
-- A leg is purposely bent on the ESP32 board so it does not go into the socket. I found out the hard way that adding a 5v input there for the alternate board power is bad with 3.3V GPIO. (fixed in future rev)
-- 5mm LEDs on v1 are pointless as one conflicts with serial TX, and the other already exists on the module. (moved to other IO in future rev)
-
-Sep 21, 2020
+Sep 29, 2020
