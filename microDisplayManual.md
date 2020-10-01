@@ -1,11 +1,15 @@
 ## microDisplay Manual
 
-The microDisplay is a tiny wireless data display that connects to a CANserver. It's also a modular system that supports multiple displays, bargraphs, LEDs, buttons, and more.
+The microDisplay is a tiny wireless data display that connects to a CANserver. It's also a modular system that supports multiple displays, bargraphs, LEDs, buttons, and more. Everything is powered with standard microUSB cables, which you can route any way you choose to an existing USB port or add your own 5V supply. The simplest way is to just run a cable down to one of the center console USB ports.
 
-While the display itself is feature complete, the smarts in the server are just starting development. The server can be programmed with Arduino to customize functionality, sending commands to multiple displays. In the future, the server and displays could easily be configured with a phone or web browser.
+While the display itself is feature complete, the smarts are in the server. The server can be scripted to send data to the displays and their accessories, as well as add functionality. The possibilities are endless!
+
+### Bargraph Display
+
+In addition to the modular microDisplay boards and accessories, an all-in-one Bargraph Display is available. It combines a microDisplay, bargraph, and LED in a handmade plastic case. Simply plug in a microUSB cable for power, select the display config using the DIP switches on the back, and place it where you want!
 
 
-### Installation
+### microDisplay setup and Installation
 
 If you have just one display and server, they will connect to each other out of the box. 
 The most basic setup with one display is powered by a small USB adapter on its left. Note the correct orientation with a red dot on the back. Plug the USB cable into any standard USB port, hide the cable if you wish, and you are done.
@@ -36,7 +40,7 @@ The display contains plastics that may melt in the extreme heat of a car cabin. 
 
 ### Modes
 
-In addition to the main data signal mode, the microDisplay supports text, scrolling graphs, and a few other options. See the separate displaycommands document for technical detail on the display modes and how to program and communicate with the microDisplay. Eventually these will just be presented as configuration options.
+In addition to the main data signal mode, the microDisplay supports text, scrolling graphs, and a few other options. Orientation can also be flipped for a second Bargraph Display. See the separate displaycommands document for technical detail on the display modes and how to program and communicate with the microDisplay. These modes are defined in the display script on the CANserver.
 
 ### Optional boards tech info
 
@@ -46,8 +50,7 @@ In addition to the main data signal mode, the microDisplay supports text, scroll
 
 ![LED bargraph](https://github.com/joshwardell/CANserver/raw/master/docs/img/bargraph.jpg)
 
-Though I may design a dedicated board for this in the future, this starts with an [Adafruit bargraph I2C backpack](https://www.adafruit.com/product/1721). I paint the front black, add a black filter sheet, and include a left or right board to the back so it can connect to the microDisplay. You are welcome to build, customize, and add your own! Each display supports one bargraph.
-
+This starts with an [Adafruit bargraph I2C backpack](https://www.adafruit.com/product/1721). I paint the front black, add a black filter sheet, and include a left or right board on the back so it can connect to a microDisplay. You are welcome to build, customize, and add your own! Each display supports one bargraph. I2C address 70
 
 **Right board**
 
@@ -72,4 +75,4 @@ Coming soon or add your own, support for two BTTF-style LED displays, based on t
 
 A right board with added 3A 12V relay so you can program it to turn off accessories like amps and radar detectors whenever you want (like when you exit the car). Activated by the right IO instead of the LED.
 
-Jul 28, 2020
+Oct 1, 2020
