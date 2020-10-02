@@ -42,6 +42,16 @@ The display contains plastics that may melt in the extreme heat of a car cabin. 
 
 In addition to the main data signal mode, the microDisplay supports text, scrolling graphs, and a few other options. Orientation can also be flipped for a second Bargraph Display. See the separate displaycommands document for technical detail on the display modes and how to program and communicate with the microDisplay. These modes are defined in the display script on the CANserver.
 
+### Power and Cables
+
+Standard microUSB cables are all that's needed to connect displays to any 5v USB power source. You can use USB ports built in to your car, or wire in a 12v USB adapter to add new ones. Some may want to go through the effort to open the dash and hide cables, or you can just neatly run a USB cable through the air vent, behind the display, and into the center console with minimal effort.  Some recommendations:
+
+- [Standard black USB-A cable](https://amzn.to/2GpWOfZ) to connect to 2018-19 console or USB hub or adapter
+- [USB-C to microUSB cable](https://amzn.to/2Gvt5SJ) to connect to 2020+ cars with USB-C ports
+- [microUSB splitter](https://amzn.to/3ifR5Xq) to connect separated displays onto one cable
+- [USB-A hub](https://amzn.to/36lzxXD) to make the most of dashcam, music, and displays all from one console port
+- [USB-C hub](https://amzn.to/2GhoxQl) for newer cars with USB-C ports
+
 ### Optional boards tech info
 
 **! Please make sure boards are plugged in the proper orienation before powering up--with the connectors on the back!**
