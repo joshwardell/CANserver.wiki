@@ -1,20 +1,24 @@
 # CANserver Manual
 
-CANserver is intended to connect to a CAN network and transmit live data to a microDisplay, but has many more potential uses! It has a powerful ESP32 board with WiFi and Bluetooth and is Arduino programmable.
+CANserver is intended to connect to a CAN network and transmit live data to a microDisplay or app and log to an SD card. While initalliy developed for Teslas, the CANserver can be used with nearly any CAN network and most modern automobiles.
 
 ## Installation
 
-CANserver should be connected to your CAN network with a supplied cable harness and potentially a 3rd party harness. Use the [Bus Comparison wiki](https://github.com/joshwardell/CANserver/wiki/BusComparison) to help choose which bus to connect to.
+CANserver should be connected to your CAN network with a supplied cable harness and potentially a 3rd party harness. This depends on the car you are connecting to. Use the [Bus Comparison wiki](https://github.com/joshwardell/CANserver/wiki/BusComparison) to help choose which bus to connect to.
 
 **Tesla 3/Y vehicle bus**
 
-Tesla's Vehicle bus has most motor, battery, and power data. Most Teslas will require a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/), [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en), and [AliExpress](https://www.aliexpress.com/wholesale?&SearchText=tesla+obd). Unplug the car's console harness, plug the OBD adapter harness in between, then plug the CANServer into the ODB harness. The server and cables can be tucked underneath the opening under the console.
+Tesla's Vehicle bus has most motor, battery, and power data. Most Teslas will require a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/), [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en), and [AliExpress](https://www.aliexpress.com/wholesale?&SearchText=tesla+obd). Unplug the car's console harness, plug the OBD adapter harness in between, then plug the CANServer into the OBD harness. The server and cables can be tucked underneath the opening under the console. A dual bus CANserver will have an extra long OBD harness so it can be plugged into chassis under the seat as well.
 
-**Tesla chassis bus**
+**Tesla 3/Y chassis bus**
 
-The CANserver is designed to plug and play easily under the passenger seat for data on the chassis bus, which contains some UI and autopilot data. Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use a zip tie etc to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this box is present before ordering, it may not be available on all vehicles. If there is a problem with installation, you will get a passenger restraint error on the screen, double check connections.
+The CANserver is designed to plug and play easily under the passenger seat for data on the chassis bus, which contains some UI and autopilot data. This may not be present in some european vehicles. Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use a zip tie etc to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this connection is present before ordering. If there is a problem with installation, you will get a passenger restraint error on the screen, double check connections.
 
 **[Watch the installation video here](https://www.youtube.com/watch?v=APzs6FwMl2E)**
+
+**Tesla S/X diagnostic connector **
+
+A custom harness may be available to plug the CANserver into the diagnostic connector in Model S and X vehicles, which contains both vehicle and chassis CAN busses. This is an open connector hidden behind the storage cubby at the front of the center console below the center display. 
 
 **Standard CAN DB9 connection**
 
@@ -33,22 +37,25 @@ The CANserver can be setup and configured by connecting to its wifi network with
 5. Enter the SSID and password of your home Wifi and select the Save button.
 6. After a minute, if needed reload the Network page and the top Status should hopefully show a green Connected and home IP address. Copy that IP.
 7. Disconnect from the CANserver wifi and connect to your home wifi.
-8. Enter the above IP address and you should now see the Status page of the CANserver through your home wifi
+8. Paste the above IP address and you should now see the Status page of the CANserver through your home wifi
 
-**Display Setup**
+**Scripting**
 
-The Display Setup tab allows you to enter scripts to control the microDisplays connected to the CANserver. Select the display number from the dropdown, and enter/modify the script for the display in the windows. Scripting uses a subset of Lua so some simple math and programming operations can be performed before generating the string to command the display. See the [Display Scripting Wiki](https://github.com/joshwardell/CANserver/wiki/DisplayScripting) for detailed scripting and examples.
+The Scripting tab allows you to enter scripts to control the microDisplays connected to the CANserver as well as perform other actions. Version 2 of the firmware has one universal script that is run every ~40ms and can control all of the displays. (V1 had separate scripts for each display) Scripting uses a subset of Lua so some simple math and programming operations can be performed before generating the string to command the display. See the [Display Scripting Wiki](https://github.com/joshwardell/CANserver/wiki/DisplayScripting) for detailed scripting and examples.
 
 **Analysis Setup**
 
-The Analysis Setup tab allows you to enter the CAN messages and signals for the CANserver to monitor and process. You can manually enter all the parameters for each signal, you can also copy the parameters to an array to be documented elsewhere. At any time you can also paste a signal array into the web page to automatically add the signal. Signals should be obtained from a DBC file.
+The Analysis Setup tab allows you to enter the CAN messages and signals for the CANserver to monitor and process. You can manually enter all the parameters for each signal, you can also copy the parameters to an array to be documented elsewhere. At any time you can also paste a signal array into the web page to automatically add the signal. Signals should be obtained from a DBC file (or ask me).
+
+Each CAN signal parameters include its name, bus, the CAN message ID in hex, start bit, bit length, scale factor, offset, and signage, and endianness (is that a word?). The last received value is shown on the right. You can instead click Force and enter a value, useful for debugging your script or display. Log will add it to an Analysis logfile. Finally there are buttons on the right to copy, save, and delete the signal.
 
 **Logging**
 
 The CANserver can log all CAN data at full speed to its SD card. Insert a microSD card when the CANserver is powered off then power back on.
-Log into the CANserver web interface and select the Logging page. There are two log options:
+Log into the CANserver web interface and select the Logging page. There are three log options:
 * rawlog will save ALL can messages to the SD card, and grow in size VERY quickly
-* intervallog saves the last of each message once every five seconds, saving space
+* intervallog saves the last of each message once per selected interval (like once every 5 seconds), saving space. This is ideal for continuous set & forget logging.
+* analysis log saves only the signals checked to log on the Analysis tab
 
 Logs can be started by checking the log type and selecting Save. If data is received, you should see the file size increase.
 Stop logs by unchecking and selecting Save.
@@ -68,7 +75,7 @@ CANserver is based around a powerful common ESP32 board and has hardware to run 
 
 ![CANserver V2](https://github.com/joshwardell/CANserver/raw/master/docs/img/server2features.jpg)
 
-Version two of the CANserver board adds support for an optional second CAN bus daughter card, a push/pull microSD slot, 3.3V IO, and various fixes. The top-right IO15 and G pins can be jumped to configure as CANServer2. Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock)
+Version two of the CANserver board adds support for an optional second CAN bus daughter card, a push/pull microSD slot, 3.3V IO, and various fixes. Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock). The main CAN bus connector is on the lower left, and is common with the center yellow chassis connector (including 12v power) if present. The secondary CAN bus connector is on the top left, and does not power the board.
 
 **CANserver V1** 
 
@@ -158,4 +165,4 @@ Install NodeJS on your system and run `cd ui-devserver && npm i && npm start`.
 You can now modify the web-based runtime for the project in `data/html`, `data/css` and `data/js`. The results will be available on `http://localhost:8080`when the development server is restarted. The devserver uses a simplified mock-API that simulates a very basic embedded environment. This is useful if you want to help improve the product but do not have embedded/C++ knowledge.
 
 
-Sep 29, 2020
+Jan 27, 2021
