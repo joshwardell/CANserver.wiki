@@ -271,3 +271,31 @@ Analysis signals:
 	"v": 1
 }
 ```
+
+### Activate output with AudioActive (for amps)
+
+Script:
+
+```
+if (CANServer_getAnalysisVar("audioActive") == 1) then
+	CANServer_setPinState(2,1)
+else
+	CANServer_setPinState(2,0)
+end
+```
+
+Analysis signals:
+```
+{
+	"n": "audioActive",
+	"bid": "-1",
+	"fid": 851,
+	"sb": 1,
+	"bl": 1,
+	"f": 1,
+	"so": 0,
+	"s": false,
+	"bo": true,
+	"log": false,
+	"v": 3
+}```
