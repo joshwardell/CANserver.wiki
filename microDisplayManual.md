@@ -8,6 +8,7 @@ While the display itself is feature complete, the smarts are in the server. The 
 
 In addition to the modular microDisplay boards and accessories, an all-in-one Bargraph Display is available. It combines a microDisplay, bargraph, and LED in a handmade plastic case. Simply plug in a microUSB cable for power, select the display config using the DIP switches on the back, and place it where you want!
 
+![Bargraph Display](https://github.com/joshwardell/CANserver/raw/master/docs/img/dispbarvent.jpg)
 
 ### microDisplay setup and Installation
 
