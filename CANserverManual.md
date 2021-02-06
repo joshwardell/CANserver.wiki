@@ -2,6 +2,8 @@
 
 CANserver is intended to connect to a CAN network and transmit live data to a microDisplay or app and log to an SD card. While initalliy developed for Teslas, the CANserver can be used with nearly any CAN network and most modern automobiles.
 
+If you have microDisplays, please read the [microDisplay manual](https://github.com/joshwardell/CANserver/wiki/microDisplayManual) as well.
+
 ## Installation
 
 CANserver should be connected to your CAN network with a supplied cable harness and potentially a 3rd party harness. This depends on the car you are connecting to. Use the [Bus Comparison wiki](https://github.com/joshwardell/CANserver/wiki/BusComparison) to help choose which bus to connect to.
