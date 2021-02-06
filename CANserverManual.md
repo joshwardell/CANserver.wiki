@@ -63,11 +63,11 @@ Logs can be started by checking the log type and selecting Save. If data is rece
 Stop logs by unchecking and selecting Save.
 Next to each log is a button to download the log over the browser (slow transfer speed is normal) and a button to delete the file.
 
-Log files can be opened by [SavvyCAN](https://www.savvycan.com) (select Candump log format) for analysis or conversion to other log formats such as Vector ASC.
+Log files can be opened by [SavvyCAN](https://www.savvycan.com) for analysis or conversion to other log formats such as Vector ASC. You may need our custom-built version of [SavvyCAN with CANserver support](https://github.com/pyjamasam/SavvyCAN/actions).
 
 **Phone Apps**
 
-The CANserver emulates the Panda protocol and can therefore be used instead of a bluetooth OBD adapter with apps that support it such as [TesLAX](https://teslax.app). You must first connect to the CANserver wifi with your phone (as above), then configure the app to connect to 192.168.4.1
+The CANserver emulates the Panda protocol and can therefore be used instead of a bluetooth OBD adapter with apps that support it such as [TesLAX](https://teslax.app). You must first connect to the CANserver wifi with your phone (as above), then configure the app to connect to 192.168.4.1 with Panda protocol.
 
 ## Hardware overview
 
@@ -91,10 +91,10 @@ Note a leg is purposely bent on the ESP32 board so it does not go into the socke
 
 ## Software updates
 
-CANserver softare can be updated easily through its web interface. Download the appropriate .bin files from this Github repo and click update.... (To be completed)
+CANserver softare can be updated easily through its web interface. Download the appropriate OTA .bin files from this Github repo and click update.... (To be completed)
 
 ## Development
 
 Please refer to the [Flashing and Development wiki](https://github.com/joshwardell/CANserver/wiki/Flashing-and-Development) for more details on how to build the firmware and flash via USB.
 
-Sep 29, 2020
+Feb 6, 2021
