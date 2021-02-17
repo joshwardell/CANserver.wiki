@@ -11,8 +11,8 @@ The CANServer can be setup and configured by connecting to its wifi network with
 ## WebUI
 - [Status](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Status) -- The status tab displays information about the current state of the CANServer.
 - [Scripting](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting). -- The scripting tab allows you to build a script to react to values and control what is displayed on displays as well as the onboard IO
-- [Network](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Network). -- The networking tab allows configuration of both the internal and external wireless networks
-- [Analysis](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Analysis). -- The analysis tab allows to enter CAN messages and signals for the CANServer to monitor and process
+- [Network](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Network) -- The networking tab allows configuration of both the internal and external wireless networks
+- [Analysis](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Analysis) -- The analysis tab allows to enter CAN messages and signals for the CANServer to monitor and process
 - [Logging](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Logging) -- The logging tab allows configuration of logging to an inserted SD card
 - [Settings](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Settings) -- The settings tab is where CAN interface to bus configuration can be set, as well as onboard IO settings and time synchronization details
 
