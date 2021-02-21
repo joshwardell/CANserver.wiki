@@ -4,13 +4,13 @@
 
 CANserver software can be updated automatically, uploaded to the Server's web page, or flashed via USB.
 
-**Automatic Update**
+### Automatic Update
 
 When connected to the CANserver via browser from a device that also has internet access you can click the Check for Updates button on the main Status page.  Your browser will then check to see if there is a new version is available and download and install if necessary.  The CANserver doesn't require any external connection its self.  All checking is done through the browser being used.  
 
 An example would be if you connected to the CANserver's internal network with your phone, but still had a cellular data connection active.  CANserver's update system would use your phone's data connection to search for an available update.
 
-**Manual Web Update**
+### Manual Web Update
 
 You can manually upload firmware files to the CANserver "Over The Air" with OTA files from its main Status page. Click Select File, choose the file, and upload. CANserver will check the file, update, and restart. The OTA firmware bin files are available (LINK).
 
@@ -20,7 +20,7 @@ You can manually upload firmware files to the CANserver "Over The Air" with OTA 
 * CANServer-OTA-Data.bin - This file contains settings. You don't need to update this file unless you want to restore defaults. You can also download a copy of your settings into this file from your CANserver.
 
 
-**USB Flash Update**
+### USB Flash Update
 
 Install (TBD)
 Connect CANserver via USB to your computer.
@@ -29,7 +29,21 @@ Download binary files:
 * CANServer-USB-Factory.bin - All data, firmware and WebUI for CANsever, will erase all and restore factory data.
 * CANServer-USB-Update.bin - Just updated firmware and WebUI, settings and data will be retained.
 
-Flash command (TBD)
+Flashing via the NodeMCU PyFlasher
+- Required Software: https://github.com/marcelstoer/nodemcu-pyflasher
+
+Options to select: 
+- Serial port: Serial port for the CANserver (this will vary depending on your OS)
+- NodeMCU firmware: path/to/CANServer-USB-Factory.bin or path/to/CANServer-USB-Update.bin
+- Baud rate: 921600
+- Flash mode: Dual I/O (dio)
+- Erase flash: no (the Factory file will erase everything when installed, the Update file will only update the firmware and webui)
+
+Flashing from the command line
+- Required Software: https://github.com/espressif/esptool
+
+Command line: `esptool.py -p <canserver_serial_port> -b 921600 --before default_reset --after hard_reset --chip esp32  write_flash --flash_mode dio --flash_size detect --flash_freq 80m 0x0 <path/to/CANServer-USB-Factory.bin or path/to/CANServer-USB-Update.bin>`
+
 
 
 ## Arduino
