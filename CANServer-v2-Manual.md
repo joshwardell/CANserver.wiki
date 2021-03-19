@@ -34,14 +34,14 @@ The CANServer supports upgrading via it's web interface. There are two methods t
     
     Manual Updates are made up the following files:
     - `CANServer-OTA.zip` 
-      - This is the preferred file to use to perform a manual update. It contains both the firmware and the updated webui.
+      - This is the preferred file to use to perform a manual update. It contains both the firmware and the updated WebUI.
 
     **or**
 
     - `CANServer-OTA-Firmware.bin`
       - This is only the firmware.  It is usually better to use the combo update zip file.
     - `CANServer-OTA-WebUI.bin`
-      - This is only the webui.  It is usually better to use the combo update zip file.
+      - This is only the WebUI.  It is usually better to use the combo update zip file.
     - `CANServer-OTA-WebUI.bin`
       - This is only the default analysis items and script.  You can use this if you want to reset things back to the default state.  This file is not included in the combo update zip file.
 
@@ -74,6 +74,8 @@ The `CANServer-USB-Factory.bin` file contains a full flash image for the ESP pro
 ## Configuration
 
 The CANServer can be setup and configured by connecting to its WiFi network with a computer or phone and any web browser. You can also set up the CANServer to connect to an external WiFi (like your home WiFi) and then connect through your that external network. If not installed in the car, you can plug the CANServer into any USB charger or port to power it with a microUSB cable.
+
+An important item to configure after receiving a new CANServer or upgrading from firmware v1 to firmware v2 is to setup `Time Synchronization`.  This can be done through the Settings page in the WebUI.  There are presets to make it easy to configure for a Tesla Model 3/Y or a Model S/X, but if you are using the CANServer with a different vehicle then entering the correct information in the Time Synchronization settings will allow the CANServer to adjust its clock and synchronize based on the vehicle's clock.
 
 ## WebUI
 - [Status](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Status) -- The status tab displays information about the current state of the CANServer.
