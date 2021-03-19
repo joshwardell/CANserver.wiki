@@ -4,7 +4,7 @@
 
 ## Status Screen
 
-The Status screen is made up of 6 sections.
+The Status screen is made up of 6 sections and contains information about the CANServer's running state
 
 ### Status
 ![Version](https://github.com/joshwardell/CANserver/raw/master/docs/img/Status/Version.png)
