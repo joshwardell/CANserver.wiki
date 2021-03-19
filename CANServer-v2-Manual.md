@@ -28,7 +28,7 @@ The CANServer supports upgrading via it's web interface. There are two methods t
 
 2. **Manual Updates**
 
-    Manual Updates can be performed by downloading the required files from the releases section of `Github`.  
+    Manual Updates can be performed by downloading the required files from the [releases](https://github.com/joshwardell/CANserver/releases) section of `Github`.  
 
     Once you have obtained the files you can then upload them to the CANServer, and it will perform the update.
     
@@ -50,7 +50,7 @@ The CANServer supports upgrading via it's web interface. There are two methods t
 
 To upgrade from a firmware v1 release you will have to perform a two stage upgrade process and install an "upgrade helper" firmware to move between the firmware v1 release and a firmware v2 release.
 
-From the releases section of Github obtain the `web-firmware.bin` file (this is the first stage upgrade file)
+From the [releases](https://github.com/joshwardell/CANserver/releases) section of `Github` obtain the `web-firmware.bin` file (this is the first stage upgrade file)
 
 Then you can upload that file to the CANServer running firmware v1 via the OTA web interface.
 Once that update has been applied the CANServer will restart and will be broadcasting a new wireless SSID.
@@ -63,7 +63,7 @@ Once connected to this new wireless network you can then return to the CANServer
 Once loaded you should be presented with a page titled `CANServer - v1 to v2 Upgrade`.  At this point you can then use the three Manual Update files (`CANServer-OTA-Firmware.bin`, `CANServer-OTA-WebUI.bin`, `CANServer-OTA-WebUI.bin` - be sure you select all three of them at the same time) and update to the firmware v2 code.
 
 ### Factory Install
-If you wish to perform a factory install of the firmware v2 code you can do so by obtaining then `CANServer-USB-Factory.bin` file the releases section of `Github`.
+If you wish to perform a factory install of the firmware v2 code you can do so by obtaining then `CANServer-USB-Factory.bin` file the [releases](https://github.com/joshwardell/CANserver/releases) section of `Github`.
 
 You can then flash that binary file to the CANServer via USB using either ESPTool (if you have it available) or by using the latest version of nodemcu-pyflasher (https://github.com/marcelstoer/nodemcu-pyflasher).
 

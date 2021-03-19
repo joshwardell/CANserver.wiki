@@ -1,4 +1,7 @@
 # Firmware v2 Manual
+
+[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Manual)
+
 ## Status Screen
 
 The Status screen is made up of 6 sections.
