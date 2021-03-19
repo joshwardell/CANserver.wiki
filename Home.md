@@ -1,6 +1,7 @@
 ## Welcome to the CANserver wiki!
 
 * [CANserver manual](https://github.com/joshwardell/CANserver/wiki/CANserverManual)
+* [CANserver Firmware v2 Manual](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Manual)
 * [microDisplay manual](https://github.com/joshwardell/CANserver/wiki/microDisplayManual)
 * [Recent Changes Notice](https://github.com/joshwardell/CANserver/wiki/Recent-Changes-Notice) - updates for owners due to Tesla's changes
 * [Bus Comparison](https://github.com/joshwardell/CANserver/wiki/BusComparison) - popular messages and which Tesla 3/Y CAN bus they are on
