@@ -18,7 +18,7 @@ Applications like [SavvyCAN](https://savvycan.com) and [tes•LAX](https://tesla
 ### Onboard IO Configuration
 ![IO](https://github.com/joshwardell/CANserver/raw/master/docs/img/Settings/IO.png)
 
-The CANServer has 5 accessible IO pins.  These pins can be used for either input or output.  The pins can then be used via the [scripting](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting) feature.
+The CANServer has 5 accessible IO pins.  These pins can be used for either input or output.  The pins can then be used via the [scripting](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting#onboard-io-methods) feature.
 By implementing scripting you can toggle pin states (or read pin states) based on CAN messages and do things like turn on and off external audio systems or lighting.
 
 This section allows setup of each pin's configuration based on requirements.  
