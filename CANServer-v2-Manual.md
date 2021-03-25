@@ -77,7 +77,7 @@ The CANServer can be setup and configured by connecting to its WiFi network with
 
 An important item to configure after receiving a new CANServer or upgrading from firmware v1 to firmware v2 is to setup `Time Synchronization`.  This can be done through the Settings page in the WebUI.  There are presets to make it easy to configure for a Tesla Model 3/Y or a Model S/X, but if you are using the CANServer with a different vehicle then entering the correct information in the Time Synchronization settings will allow the CANServer to adjust its clock and synchronize based on the vehicle's clock.
 
-## WebUI
+### WebUI
 - [Status](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Status) -- The status tab displays information about the current state of the CANServer.
 - [Scripting](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting) -- The scripting tab allows you to build a script to react to values and control what is displayed on displays as well as the onboard IO
 - [Network](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Network) -- The networking tab allows configuration of both the internal and external wireless networks
@@ -85,3 +85,13 @@ An important item to configure after receiving a new CANServer or upgrading from
 - [Logging](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Logging) -- The logging tab allows configuration of logging to an inserted SD card
 - [Settings](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Settings) -- The settings tab is where CAN interface to bus configuration can be set, as well as onboard IO settings and time synchronization details
 
+---
+
+## Internal CAN Frames
+The CANServer produces a number of internal status CAN frames that can be consumed both via a network connection or logged into log files when enabled.
+
+Some examples of some of the data available is the CAN interface data rates, Memory statistics, network statistics, and logging statistics.
+
+All CAN frames are tagged with a Bus ID of 15 so they don't interfere with data captured on any of the hardware interfaces.  Both via a network connection or in log files the frames can be identified by this specific Bus ID.
+
+The details of these internal CAN frames can be found in the a DBC file located [here](https://github.com/joshwardell/CANserver/tree/master/tools/CANServer.dbc)
