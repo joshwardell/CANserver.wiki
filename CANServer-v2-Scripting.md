@@ -11,7 +11,7 @@ The scripting screen is made up of two sections.  The status area and the script
 
 ### Status Area
 The status area shows details about the state of the scrips.
-If the state of the script if good and there are no errors have occurred the CANServer will display the some timing information related to how the script is performing.  The performance statistics are helpful to see if you are writing a script that will cause the CANServer to run slower then you expect.  The CANServer runs the script once every 40 milliseconds. If your script takes longer then that to run then the frequency it runs will be reduced.  Its best to try and keep your scripts performance to under 10 milliseconds, even better if you can keep it under 5.
+If the state of the script if good and no errors have occurred the CANServer will display some timing information related to how the script is performing.  The performance statistics are helpful to see if you are writing a script that will cause the CANServer to run slower then you expect.  The CANServer runs the script once every 40 milliseconds. If your script takes longer then that to run then the frequency it runs will be reduced.  Its best to try and keep your scripts performance to under 10 milliseconds, even better if you can keep it under 5.
 ![Status Good](https://github.com/joshwardell/CANserver/raw/master/docs/img/Scripting/Status_Good.png)
 
 If an error has occurred (either a syntax error or a runtime error) then the CANServer will attempt to provide a meaningful error message and a location where the error occurred.
@@ -42,7 +42,17 @@ These methods are for manipulating variables that can be used and reused by the 
 #### **Analysis Item methods**
 * `CANServer_getAnalysisVar(itemname)`
 
-  Takes an itemname (that matches an item from the Analysis screen) as a string, and returns the last analyzed value and a timestamp for when that value was processed.  The timestamp is in milliseconds since boot and can be used along with the value returned from `CANServer_millis()` to find the age of the value.
+  Takes an itemname (that matches an item from the Analysis screen) as a string, and returns the last analysed value and a timestamp for when that value was processed.  The timestamp is in milliseconds since boot and can be used along with the value returned from `CANServer_millis()` to find the age of the value.
+
+  You can call this method in two ways:
+
+  > local itemvalue = CANServer_getAnalysisVar("itemname")
+
+  This will return just the value for the item requested.
+
+  > local itemvalue, itemtimestamp = CANServer_getAnalysisVar("itemname")
+
+  This will return both the value and the timestamp for the item requested. 
 
 #### **microDisplay methods**
 * `CANServer_setDisplayString(displayid, displaystring)`
