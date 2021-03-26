@@ -62,9 +62,13 @@ There are also 2 options that can be applied to each Analysis Item
 
 ![Edit Row](https://github.com/joshwardell/CANserver/raw/master/docs/img/Analysis/EditRow.png)
 
-Existing rows can be edited, and when any of the parameters for an Analysis Item have been changed the row will be highlighted in a shade of yellow.  Changed need to be saved for each row modified by clicking on the `save` icon.
+Existing rows can be edited, and when any of the parameters for an Analysis Item have been changed the row will be highlighted in a shade of yellow.  Changes need to be saved for each row modified by clicking on the `save` icon.
 
 If you leave the Analysis page with unsaved changes you will be prompted if you wish to abandon the changes.
+
+### Deleting Analysis Items
+
+To delete an Analysis Item you can click the `delete` icon for its row.  After you confirm the entry will be removed.
 
 ### New Analysis Items
 
@@ -86,7 +90,7 @@ To Add new items you can click the `New Item` button.  This will add a new row t
 
   If the pasted Analysis Item already exists it will be modified with the newly pasted data. If it is a new item a new row will be created.
 
-  Once the data base been pasted (either a modification of an existing item or a new item) it can be saved in the same manner as editing or creating a row.
+  Once the data been pasted (either a modification of an existing item or a new item) it can be saved in the same manner as editing or creating a row.
 
 
 
