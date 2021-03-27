@@ -13,10 +13,9 @@ The CANServer has either one or two hardware CAN bus interfaces (depending on th
 
 Some applications expect CAN data to be tagged with a specific Bus ID. 
 
-As an example when plugging the CANServer into a Tesla Model 3/Y you should have hardware CAN interface that is connected to the vehicle's `Vehicle` bus should be set to Bus ID 0 and (for dual bus hardware) the hardware CAN interface that is connected to the vehicle's `Chassis` bus should be set to Bus ID 1.
+As an example when plugging the CANServer into a Tesla Model 3/Y you should have hardware CAN interface that is connected to the vehicle's `Vehicle` bus set to Bus ID 0 and (for dual bus hardware) the hardware CAN interface that is connected to the vehicle's `Chassis` bus should be set to Bus ID 1.
 
-If the CANServer is plugged into a Tesla Model S/X you should have hardware CAN interface that is connected to the vehicle's `Powertrain` bus should be set to Bus ID 0 and (for dual bus hardware) the hardware CAN interface that is connected to the vehicle's `Chassis` bus should be set to Bus ID 1.
-
+If the CANServer is plugged into a Tesla Model S/X you should have hardware CAN interface that is connected to the vehicle's `Powertrain` bus set to Bus ID 0 and (for dual bus hardware) the hardware CAN interface that is connected to the vehicle's `Chassis` bus should be set to Bus ID 1.
 
 Applications like [SavvyCAN](https://savvycan.com) and [tes•LAX](https://teslax.app) (as well as an upcoming future release of [ScanMyTesla](https://www.scanmytesla.com/home)) can use the Bus ID to associate data with a specific set of decoding rules.
 
