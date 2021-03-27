@@ -12,7 +12,7 @@ The Status screen is made up of 6 sections and contains information about the CA
 The status section displays information about the current firmware and hardware of the CANServer
 It also displays build information for both the firmware and WebUI as well as the framework used to build the firmware.  This information is helpful in the event you need assistance with an issue as it lets the developers easily verify what version of things are running.
 
-Also display are the uptime of the CANServer (which is the time since it was last powered up) as well as the status of the `Time Synchronization`
+Also displayed is the uptime of the CANServer (which is the time since it was last powered up) as well as the status of the `Time Synchronization`
 
 ---
 
@@ -43,7 +43,7 @@ You can see the status how the scripting subsystem is performing, how many wirel
 
 The `Restart` button allows you to trigger a restart of the CANServer.
 
-The `Backup` button will generate a binary image file that contains all analysis items, the current script, and all time synchronization information.  This fill will then be downloaded and can be used via the Manual Update feature to restore those settings at a later time.
+The `Backup` button will generate a binary image file that contains all analysis items, the current script, and all time synchronization information.  This file will then be downloaded and can be used via the Manual Update feature to restore those settings at a later time.
 
 ---
 

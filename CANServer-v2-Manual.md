@@ -42,7 +42,7 @@ The CANServer supports upgrading via it's web interface. There are two methods t
       - This is only the firmware.  It is usually better to use the combo update zip file.
     - `CANServer-OTA-WebUI.bin`
       - This is only the WebUI.  It is usually better to use the combo update zip file.
-    - `CANServer-OTA-WebUI.bin`
+    - `CANServer-OTA-Data.bin`
       - This is only the default analysis items and script.  You can use this if you want to reset things back to the default state.  This file is not included in the combo update zip file.
 
 
@@ -60,7 +60,7 @@ You can then connect to the `CANserver-Upgrade` access point with the password `
 Once connected to this new wireless network you can then return to the CANServer web page (http://192.168.4.1) and continue with the next stage of upgrading.  
 *Be sure to reload the page if you are using the same browser window from the initial step as the CANServer requests that the browser cache it's interface for performance reasons.  You can ensure that you are loading an uncached version by holding down the `ctrl` (windows/linux) or `command` (macos) key while clicking reload*
 
-Once loaded you should be presented with a page titled `CANServer - v1 to v2 Upgrade`.  At this point you can then use the three Manual Update files (`CANServer-OTA-Firmware.bin`, `CANServer-OTA-WebUI.bin`, `CANServer-OTA-WebUI.bin` - be sure you select all three of them at the same time) and update to the firmware v2 code.
+Once loaded you should be presented with a page titled `CANServer - v1 to v2 Upgrade`.  At this point you can then use the three Manual Update files (`CANServer-OTA-Firmware.bin`, `CANServer-OTA-WebUI.bin`, `CANServer-OTA-Data.bin` - be sure you select all three of them at the same time) and update to the firmware v2 code.
 
 ### Factory Install
 If you wish to perform a factory install of the firmware v2 code you can do so by obtaining then `CANServer-USB-Factory.bin` file the [releases](https://github.com/joshwardell/CANserver/releases) section of `Github`.
@@ -73,7 +73,7 @@ The `CANServer-USB-Factory.bin` file contains a full flash image for the ESP pro
 
 ## Configuration
 
-The CANServer can be setup and configured by connecting to its WiFi network with a computer or phone and any web browser. You can also set up the CANServer to connect to an external WiFi (like your home WiFi) and then connect through your that external network. If not installed in the car, you can plug the CANServer into any USB charger or port to power it with a microUSB cable.
+The CANServer can be setup and configured by connecting to its WiFi network with a computer or phone and any web browser. You can also set up the CANServer to connect to an external WiFi (like your home WiFi) and then connect through that external network. If not installed in the car, you can plug the CANServer into any USB charger or port to power it with a microUSB cable.
 
 An important item to configure after receiving a new CANServer or upgrading from firmware v1 to firmware v2 is to setup `Time Synchronization`.  This can be done through the Settings page in the WebUI.  There are presets to make it easy to configure for a Tesla Model 3/Y or a Model S/X, but if you are using the CANServer with a different vehicle then entering the correct information in the Time Synchronization settings will allow the CANServer to adjust its clock and synchronize based on the vehicle's clock.
 
@@ -90,7 +90,7 @@ An important item to configure after receiving a new CANServer or upgrading from
 ## Internal CAN Frames
 The CANServer produces a number of internal status CAN frames that can be consumed both via a network connection or logged into log files when enabled.
 
-Some examples of some of the data available is the CAN interface data rates, Memory statistics, network statistics, and logging statistics.
+Some examples of the data available is the CAN interface data rates, memory statistics, network statistics, and logging statistics.
 
 All CAN frames are tagged with a Bus ID of 15 so they don't interfere with data captured on any of the hardware interfaces.  Both via a network connection or in log files the frames can be identified by this specific Bus ID.
 
