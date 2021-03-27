@@ -66,7 +66,7 @@ Each type of log file is shown and you can expand the tree by clicking the arrow
 
 Once expanded logs can be deleted or downloaded.  
 
-Logs file names are made up of a initial type identifier prefix (R = Raw, I = Interval, and F = Filtered), then a log file number (that increments continuously till all files are deleted - each time a new log is started the CANServer will select the next available number), and then finally a segment number (the CANServer will split logs at 20MB) and each time a split happens the segment number will will increment.
+Logs file names are made up of a initial type identifier prefix (R = Raw, I = Interval, and F = Filtered), then a log file number (that increments continuously till all files are deleted - each time a new log is started the CANServer will select the next available number), and then finally a segment number (the CANServer will split logs at 20MB) and each time a split happens the segment number will increment.
 
 All files with the same type identifier prefix and log file number are part of the same logging session.  The segment number shows the order of the segments.
 

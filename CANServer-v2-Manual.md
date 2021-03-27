@@ -58,7 +58,7 @@ Once that update has been applied the CANServer will restart and will be broadca
 You can then connect to the `CANserver-Upgrade` access point with the password `JWcanServer-Upgrade` (this is a temporary SSID and password, and is only used during this two stage upgrade process)
 
 Once connected to this new wireless network you can then return to the CANServer web page (http://192.168.4.1) and continue with the next stage of upgrading.  
-*Be sure to reload the page if you are using the same browser window from the initial step as the CANServer requests that the browser cache it's interface for performance reasons.  You can ensure that you are loading an uncached version by holding down the `ctrl` (windows/linux) or `command` (macos) key while clicking reload*
+*Be sure to reload the page if you are using the same browser window from the initial step as the CANServer uses the browser cache for performance reasons.  You can ensure that you are loading an uncached version by holding down the `ctrl` (windows/linux) or `command` (macos) key while clicking reload*
 
 Once loaded you should be presented with a page titled `CANServer - v1 to v2 Upgrade`.  At this point you can then use the three Manual Update files (`CANServer-OTA-Firmware.bin`, `CANServer-OTA-WebUI.bin`, `CANServer-OTA-Data.bin` - be sure you select all three of them at the same time) and update to the firmware v2 code.
 
