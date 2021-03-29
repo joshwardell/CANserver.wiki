@@ -1,5 +1,3 @@
-# Welcome to the CANServer v2 Manual!
-
 CANServer is intended to connect to a CAN network and transmit live data to a microDisplay or app and log to an SD card. While initially developed for Teslas, the CANServer can be used with nearly any CAN network and most modern automobiles.
 
 ## Hardware overview
