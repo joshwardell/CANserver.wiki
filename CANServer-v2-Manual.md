@@ -50,7 +50,7 @@ The CANServer supports upgrading via it's web interface. There are two methods t
 
 To upgrade from a firmware v1 release you will have to perform a two stage upgrade process and install an "upgrade helper" firmware to move between the firmware v1 release and a firmware v2 release.
 
-From the [releases](https://github.com/joshwardell/CANserver/releases) section of `Github` obtain the `web-firmware.bin` file (this is the first stage upgrade file)
+From `Github` obtain the `web-firmware.bin` file (this is the first stage upgrade file) - You can find the file [here](https://github.com/joshwardell/CANserver/raw/main/tools/web-firmware.bin)
 
 Then you can upload that file to the CANServer running firmware v1 via the OTA web interface.
 Once that update has been applied the CANServer will restart and will be broadcasting a new wireless SSID.
