@@ -71,7 +71,12 @@ The `CANServer-USB-Factory.bin` file contains a full flash image for the ESP pro
 
 ## Configuration
 
-The CANServer can be setup and configured by connecting to its WiFi network with a computer or phone and any web browser. You can also set up the CANServer to connect to an external WiFi (like your home WiFi) and then connect through that external network. If not installed in the car, you can plug the CANServer into any USB charger or port to power it with a microUSB cable.
+The CANServer can be setup and configured by connecting to its WiFi network with a computer or phone and any web browser. 
+
+You can use the following QR code to easily connect to the the CANServer's WiFi network:\
+![](https://github.com/joshwardell/CANserver/raw/main/docs/img/WifiQRCode.png)
+
+You can also set up the CANServer to connect to an external WiFi (like your home WiFi) and then connect through that external network. If not installed in the car, you can plug the CANServer into any USB charger or port to power it with a microUSB cable.
 
 An important item to configure after receiving a new CANServer or upgrading from firmware v1 to firmware v2 is to setup `Time Synchronization`.  This can be done through the Settings page in the WebUI.  There are presets to make it easy to configure for a Tesla Model 3/Y or a Model S/X, but if you are using the CANServer with a different vehicle then entering the correct information in the Time Synchronization settings will allow the CANServer to adjust its clock and synchronize based on the vehicle's clock.
 
