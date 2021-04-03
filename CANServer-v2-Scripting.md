@@ -1,6 +1,6 @@
 # Firmware v2 Manual
 
-[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Manual)
+[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServerManual)
 
 ## Scripting Screen
 
@@ -12,13 +12,13 @@ The scripting screen is made up of two sections.  The status area and the script
 ### Status Area
 The status area shows details about the state of the scrips.
 If the state of the script if good and no errors have occurred the CANServer will display some timing information related to how the script is performing.  The performance statistics are helpful to see if you are writing a script that will cause the CANServer to run slower then you expect.  The CANServer runs the script once every 40 milliseconds. If your script takes longer then that to run then the frequency it runs will be reduced.  Its best to try and keep your scripts performance to under 10 milliseconds, even better if you can keep it under 5.
-![Status Good](https://github.com/joshwardell/CANserver/raw/master/docs/img/Scripting/Status_Good.png)
+![Status Good](https://github.com/joshwardell/CANserver/raw/main/docs/img/Scripting/Status_Good.png)
 
 If an error has occurred (either a syntax error or a runtime error) then the CANServer will attempt to provide a meaningful error message and a location where the error occurred.
-![Status Bad](https://github.com/joshwardell/CANserver/raw/master/docs/img/Scripting/Status_Bad.png)
+![Status Bad](https://github.com/joshwardell/CANserver/raw/main/docs/img/Scripting/Status_Bad.png)
 
 ### Script Area
-![Overview](https://github.com/joshwardell/CANserver/raw/master/docs/img/Scripting/Overview.png)
+![Overview](https://github.com/joshwardell/CANserver/raw/main/docs/img/Scripting/Overview.png)
 The script area is where you edit all your code.  When you are happy with the script and want to save it you can click the `Save` button or use the keyboard shortcut of `ctrl+s` (windows) or `command+s` (macos).
 
 ### Available Script Functions
