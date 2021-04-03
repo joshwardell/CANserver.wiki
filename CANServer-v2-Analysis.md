@@ -1,6 +1,6 @@
 # Firmware v2 Manual
 
-[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Manual)
+[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServerManual)
 
 ## Analysis Screen
 
@@ -9,7 +9,7 @@ The Analysis screen lets you configure the CANServer's onboard CAN frame decodin
 Any values that are decoded can be used via the [scripting](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting) system, and through the scripting system can be sent to microDisplays.
 
 ### Screen Overview
-![Overview](https://github.com/joshwardell/CANserver/raw/master/docs/img/Analysis/Overview.png)
+![Overview](https://github.com/joshwardell/CANserver/raw/main/docs/img/Analysis/Overview.png)
 
 Each Analysis item is made up of the following parameters:\
 (Most of these parameters can be sourced from a DBC file that matches the CAN network you have connected the CANServer to)
@@ -60,7 +60,7 @@ There are also 2 options that can be applied to each Analysis Item
 
 ### Editing Analysis Items
 
-![Edit Row](https://github.com/joshwardell/CANserver/raw/master/docs/img/Analysis/EditRow.png)
+![Edit Row](https://github.com/joshwardell/CANserver/raw/main/docs/img/Analysis/EditRow.png)
 
 Existing rows can be edited, and when any of the parameters for an Analysis Item have been changed the row will be highlighted in a shade of yellow.  Changes need to be saved for each row modified by clicking on the `save` icon.
 
@@ -72,7 +72,7 @@ To delete an Analysis Item you can click the `delete` icon for its row.  After y
 
 ### New Analysis Items
 
-![New Row](https://github.com/joshwardell/CANserver/raw/master/docs/img/Analysis/NewRow.png)
+![New Row](https://github.com/joshwardell/CANserver/raw/main/docs/img/Analysis/NewRow.png)
 
 To Add new items you can click the `New Item` button.  This will add a new row to the table that will be highlighted in a shade of green.  You can then fill in the parameters and save it using the `save` icon.
 
@@ -91,18 +91,4 @@ To Add new items you can click the `New Item` button.  This will add a new row t
   If the pasted Analysis Item already exists it will be modified with the newly pasted data. If it is a new item a new row will be created.
 
   Once the data been pasted (either a modification of an existing item or a new item) it can be saved in the same manner as editing or creating a row.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
