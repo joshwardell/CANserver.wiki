@@ -8,7 +8,7 @@ While the display itself is feature complete, the smarts are in the server. The 
 
 In addition to the modular microDisplay boards and accessories, an all-in-one Bargraph Display is available. It combines a microDisplay, bargraph, and LED in a handmade plastic case. Simply plug in a microUSB cable for power, select the display config using the DIP switches on the back, and place it where you want!
 
-![Bargraph Display](https://github.com/joshwardell/CANserver/raw/master/docs/img/dispbarvent.jpg)
+![Bargraph Display](https://github.com/joshwardell/CANserver/blob/main/docs/img/dispbarvent.jpg)
 
 ### microDisplay setup and Installation
 
@@ -17,13 +17,13 @@ The most basic setup with one display is powered by a small USB adapter on its l
 
 [Watch the installation and setup video](https://www.youtube.com/watch?v=8xQ1g1XpqIc)
 
-![Single Display](https://github.com/joshwardell/CANserver/raw/master/docs/img/singledisplay.jpg)
+![Single Display](https://github.com/joshwardell/CANserver/blob/main/docs/img/singledisplay.jpg)
 
 Initially there are also "left" and "right" boards that connect to the sides of the display and offer multiple options depending on how they are built. They connect to the bargraph display, or contain LEDs or buttons. Plug these in as desired before plugging power. More detail on these boards are in the technical section below.
 
 If you have multiple microDisplays, you can configure them with jumpers on the back. They configure the display number [0-3] and if it should connect to a second WiFi CANserver. 
 
-![Display Jumpers](https://github.com/joshwardell/CANserver/raw/master/docs/img/jumpers.jpg)
+![Display Jumpers](https://github.com/joshwardell/CANserver/blob/main/docs/img/jumpers.jpg)
 
         ::: server 1, display 0
         ::| server 1, display 1
@@ -59,20 +59,20 @@ Standard microUSB cables are all that's needed to connect displays to any 5v USB
 
 **24-LED bargraph**
 
-![LED bargraph](https://github.com/joshwardell/CANserver/raw/master/docs/img/bargraph.jpg)
+![LED bargraph](https://github.com/joshwardell/CANserver/blob/main/docs/img/bargraph.jpg)
 
 This starts with an [Adafruit bargraph I2C backpack](https://www.adafruit.com/product/1721). I paint the front black, add a black filter sheet, and include a left or right board on the back so it can connect to a microDisplay. You are welcome to build, customize, and add your own! Each display supports one bargraph. I2C address 70
 
 **Right board**
 
-![Right Board](https://github.com/joshwardell/CANserver/raw/master/docs/img/right.jpg)
+![Right Board](https://github.com/joshwardell/CANserver/blob/main/docs/img/right.jpg)
 
 This board plugs into the right of the display. It has an I2C connector for a bargraph. It may also have an LED and/or a 6mm pushbutton depending on your custom order, or you may add your own. These are driven by the 5v right GPIO from the display. You can have the LED on the board so it shines next to the display, or wire a remote LED to hide elsewhere. If configured, the board can also have a connector to plug another display on its right; only 5V USB power is passed to that connector.
 
 
 **Left board**
 
-![Left Board](https://github.com/joshwardell/CANserver/raw/master/docs/img/left.jpg)
+![Left Board](https://github.com/joshwardell/CANserver/blob/main/docs/img/left.jpg)
 
 This board plugs into the left of the display. It has an I2C connector for a bargraph. It may also have an LED or a 6mm pushbutton depending on your custom order, or you may add your own. These are driven by the 3.3v left GPIO from the display. You can have the LED on the board so it shines next to the display, or wire a remote LED to hide elsewhere. This board also has a USB connector to be used instead of the USB-only power connector. I2C address 70
 
@@ -82,7 +82,7 @@ Coming soon or add your own, support for two BTTF-style LED displays, based on t
 
 **12v Accessory Relay**
 
-![Relay Board](https://github.com/joshwardell/CANserver/raw/master/docs/img/relay.jpg)
+![Relay Board](https://github.com/joshwardell/CANserver/blob/main/docs/img/relay.jpg)
 
 A right board with added 3A 12V relay so you can program it to turn off accessories like amps and radar detectors whenever you want (like when you exit the car). Activated by the right IO instead of the LED.
 
