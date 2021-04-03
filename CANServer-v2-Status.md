@@ -1,6 +1,6 @@
 # Firmware v2 Manual
 
-[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Manual)
+[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServerManual)
 
 ## Status Screen
 
@@ -50,4 +50,4 @@ The `Backup` button will generate a binary image file that contains all analysis
 ### Update
 ![Update](https://github.com/joshwardell/CANserver/raw/main/docs/img/Status/Update.png)
 
-The Update section allows OTA updates to be performed as detailed in the `Upgrading` section of the main Manual page (https://github.com/joshwardell/CANserver/wiki/CANServer-Manual#upgrading)
+The Update section allows OTA updates to be performed as detailed in the `Upgrading` section of the main Manual page (https://github.com/joshwardell/CANserver/wiki/CANServerManual#upgrading)
