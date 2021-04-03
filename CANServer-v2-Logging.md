@@ -1,6 +1,6 @@
 # Firmware v2 Manual
 
-[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Manual)
+[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServerManual)
 
 ## Logging Screen
 
@@ -9,7 +9,7 @@ For logging to operate a microSD card needs to be inserted into the slot on the 
 If there is an error with the microSD card, or no SD card is inserted the CANServer will no allow logging to be enabled.
 
 ### Logging Mode
-![Mode](https://github.com/joshwardell/CANserver/raw/master/docs/img/Logging/Mode.png)
+![Mode](https://github.com/joshwardell/CANserver/raw/main/docs/img/Logging/Mode.png)
 
 There are 4 types of logging that the CANServer supports.
 * **None**
@@ -22,7 +22,7 @@ There are 4 types of logging that the CANServer supports.
   Log all CAN frames from all connected and enabled interfaces.
   All CAN frames that are received by any of the CANServer's enabled interfaces will be logged.\
   The data will be logged in a custom binary format that has been optimized for both speed and size.\
-  To decode raw log files you can use a fork of [SavvyCAN](https://github.com/pyjamasam/SavvyCAN) that has support for the CANServer binary file format, or you can convert them to a ASC format using a [python script](https://github.com/joshwardell/CANserver/tree/master/tools/convertbinarytoasc.py) that is available.
+  To decode raw log files you can use a fork of [SavvyCAN](https://github.com/pyjamasam/SavvyCAN) that has support for the CANServer binary file format, or you can convert them to a ASC format using a [python script](https://github.com/joshwardell/CANserver/tree/main/tools/convertbinarytoasc.py) that is available.
 
 * **Interval** 
   
@@ -57,7 +57,7 @@ There are 4 types of logging that the CANServer supports.
   Analysis Items will be logged at the rate they are received.  If you want to log a large number of values using either Raw of Interval logging might be a better option.
 
 ### Files Area
-![File List](https://github.com/joshwardell/CANserver/raw/master/docs/img/Logging/FileList.png)
+![File List](https://github.com/joshwardell/CANserver/raw/main/docs/img/Logging/FileList.png)
 
 The Files area shows some total and free space details about the inserted micro SD card as well as allowing you to re-format the SD card.
 
@@ -79,4 +79,4 @@ On windows you can do that by using the `type` command from the command line:\
 > `type R_0001-001.log > R_0001.log`<br>
 > `type R_0001-002.log >> R_0001.log`
 
-To decode raw or interval log files you can use a fork of [SavvyCAN](https://github.com/pyjamasam/SavvyCAN) that has support for the CANServer binary file format, or you can convert them to a ASC format using a [python script](https://github.com/joshwardell/CANserver/tree/master/tools/convertbinarytoasc.py) that is available.
+To decode raw or interval log files you can use a fork of [SavvyCAN](https://github.com/pyjamasam/SavvyCAN) that has support for the CANServer binary file format, or you can convert them to a ASC format using a [python script](https://github.com/joshwardell/CANserver/tree/main/tools/convertbinarytoasc.py) that is available.
