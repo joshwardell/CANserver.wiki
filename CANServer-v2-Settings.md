@@ -1,13 +1,13 @@
 # Firmware v2 Manual
 
-[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Manual)
+[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServerManual)
 
 ## Settings Screen
 
 The Settings screen allows you to view and make changes to some system settings related properties
 
 ### CAN Interface Configuration
-![Interface](https://github.com/joshwardell/CANserver/raw/master/docs/img/Settings/Interface.png)
+![Interface](https://github.com/joshwardell/CANserver/raw/main/docs/img/Settings/Interface.png)
 
 The CANServer has either one or two hardware CAN bus interfaces (depending on the version of the hardware you have).  The specifics about those hardware interfaces can be configured based on what you are connecting them to.  You can enable and disable the interfaces, specify the bus speed, and specify the Bus ID that gets assigned to the CAN frames received on a specific hardware interface.
 
@@ -22,7 +22,7 @@ Applications like [SavvyCAN](https://savvycan.com) and [tes•LAX](https://tesla
 ---
 
 ### Onboard IO Configuration
-![IO](https://github.com/joshwardell/CANserver/raw/master/docs/img/Settings/IO.png)
+![IO](https://github.com/joshwardell/CANserver/raw/main/docs/img/Settings/IO.png)
 
 The CANServer has 5 accessible IO pins.  These pins can be used for either input or output.  The pins can then be used via the [scripting](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting#onboard-io-methods) feature.
 By implementing scripting you can toggle pin states (or read pin states) based on CAN messages and do things like turn on and off external audio systems or lighting.
@@ -39,12 +39,12 @@ CANServer supports synchronizing it's internal clock from CAN frames.  There are
 There are some preset buttons that will quickly setup the configuration details for a Tesla Model S/X or a Model 3/Y.
 
 * Single Signal Mode
-    ![TimeSync Single](https://github.com/joshwardell/CANserver/raw/master/docs/img/Settings/TimeSync_Single.png)
+    ![TimeSync Single](https://github.com/joshwardell/CANserver/raw/main/docs/img/Settings/TimeSync_Single.png)
 
     In this mode the result of a single decoded CAN frame is expected to contain a 32 bit integer that is the number of seconds since January 1 1970 UTC (referred to as the Unix epoch).  The CANServer will use this decoded value at most once every 60 seconds to synchronize it's internal clock.  An example of this is a Tesla Model 3's CAN frame 0x528 which contains the required value.
 
 * Multiple Signal Mode
-    ![TimeSync Multi](https://github.com/joshwardell/CANserver/raw/master/docs/img/Settings/TimeSync_Multi.png)
+    ![TimeSync Multi](https://github.com/joshwardell/CANserver/raw/main/docs/img/Settings/TimeSync_Multi.png)
 
     In this mode the CANServer will look for 6 different decoded values.  The values can come from one or more frames.
     CANServer is expecting the following details for each decoded value:
