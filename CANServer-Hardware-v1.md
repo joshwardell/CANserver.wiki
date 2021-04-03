@@ -4,4 +4,4 @@ The microSD slot is the older hinge type. It may be easier to remove the ESP32 b
 
 Note a leg is purposely bent on the ESP32 board so it does not go into the socket. I found out the hard way that adding a 5v input there for the alternate board power is bad with 3.3V GPIO. Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock)
 
-![CANServer V1](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
+![CANServer V1](https://github.com/joshwardell/CANserver/raw/main/docs/img/serverfeatures.jpg)
