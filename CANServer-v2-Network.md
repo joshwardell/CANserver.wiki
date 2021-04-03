@@ -1,13 +1,13 @@
 # Firmware v2 Manual
 
-[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Manual)
+[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServerManual)
 
 ## Network Screen
 
 The Network screen allows you to view and make changes to the Networking related features of the CANServer
 
 ### Internal Wireless Connection
-![Internal](https://github.com/joshwardell/CANserver/raw/master/docs/img/Network/Internal.png)
+![Internal](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/Internal.png)
 
 The Internal Wireless Connection section shows the current status (and IP) of the internal private wireless network.
 
@@ -18,14 +18,14 @@ There is reset button that will allow you to revert to the default credentials i
 ---
 
 ### Internal Wireless Connection
-![Internal Clients](https://github.com/joshwardell/CANserver/raw/master/docs/img/Network/Internal_Clients.png)
+![Internal Clients](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/Internal_Clients.png)
 
 This section shows all the associated clients on the internal private wireless connection.  Both the MAC address and IP address are shown.
 
 ---
 
 ### External Wireless Connection
-![External](https://github.com/joshwardell/CANserver/raw/master/docs/img/Network/External.png)
+![External](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/External.png)
 
 The External Wireless Connection section allows you to configure multiple external wireless networks that the CANServer will attempt to connect to. (You could configure home and work as an example).
 
@@ -38,7 +38,7 @@ If you wish to change the password of an already configured SSID you will need t
 ---
 
 ### Panda Connection
-![Panda Connection](https://github.com/joshwardell/CANserver/raw/master/docs/img/Network/Panda_Connection.png)
+![Panda Connection](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/Panda_Connection.png)
 
 The Panda Connection section allows a tweak to the frequency that the CANServer sends CAN frames out.  If you are using a v1 compatible Panda client depending on the volume of CAN traffic the CANServer is processing it might overwhelm both the wireless network connection or the Panda client.  In that even you can throttle the outgoing data by setting the Max Send Interval to a higher number.
 
