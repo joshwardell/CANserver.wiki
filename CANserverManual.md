@@ -4,6 +4,18 @@ CANserver is intended to connect to a CAN network and transmit live data to a mi
 
 If you have microDisplays, please read the [microDisplay manual](https://github.com/joshwardell/CANserver/wiki/microDisplayManual) as well.
 
+## Hardware overview
+
+CANServer is based around a powerful common ESP32 board and has the required hardware to run off automotive 12 volts, a CAN network tranceiver (configured to only receive for safety), connectors for various CAN connections, and a microSD card slot. The latest v2 hardware revision can optionally support a second CAN bus and read from two busses simultaneously. A power switch disconnects the rest of the CANServer from 12v power (as well as the switched CAN output power). The case is secured with four small phillips screws which can be removed to open and make connections.
+
+[CANServer hardware revision v2](https://github.com/joshwardell/CANserver/wiki/CANServer-Hardware-v2)
+
+[CANServer hardware revision v1](https://github.com/joshwardell/CANserver/wiki/CANServer-Hardware-v1)
+
+Firmware v2 is supported on **both** hardware v1 and v2
+
+---
+
 ## Installation
 
 CANserver should be connected to your CAN network with a supplied cable harness and potentially a 3rd party harness. This depends on the car you are connecting to. Use the [Bus Comparison wiki](https://github.com/joshwardell/CANserver/wiki/BusComparison) to help choose which bus to connect to.
@@ -26,11 +38,18 @@ A custom harness may be available to plug the CANserver into the diagnostic conn
 
 The CANserver is available with a standard CAN DB9 connector, with the same pinout as Vector's CAN connections. Pin 2-CANL, 7-CANH, 9-12V, 3-GND, 5-Shield, 1-CANBL, 8-CANBH 
 
+---
+
 ## Configuration
 
 The CANserver can be setup and configured by connecting to its wifi network with a computer or phone and any web browser. When first connecting, your device will no longer be connected to the internet and may complain, but you can later set up the CANserver to connect to your home wifi and then connect through your home network. If not installed in the car, you can plug the CANserver into any USB charger or port to power it with a microUSB cable.
 
 **WiFi connection**
+
+You can use the following QR code to easily connect to the the CANServer's WiFi network.  Just point your smartphone's camera a the QR code below.
+
+![QRcode](https://github.com/joshwardell/CANserver/raw/main/docs/img/WifiQRCode.png)
+
 
 1. Power the CANserver via 12v (check on/off switch) or USB and connect your device to the _CANserver_ wifi SSID with password _JWcanServer2020_
 2. Open a web browser and enter the URL _192.168.4.1_
@@ -41,60 +60,97 @@ The CANserver can be setup and configured by connecting to its wifi network with
 7. Disconnect from the CANserver wifi and connect to your home wifi.
 8. Paste the above IP address and you should now see the Status page of the CANserver through your home wifi
 
-**Scripting**
+**Time Synchronization**
 
-The Scripting tab allows you to enter scripts to control the microDisplays connected to the CANserver as well as perform other actions. Version 2 of the firmware has one universal script that is run every ~40ms and can control all of the displays. (V1 had separate scripts for each display) Scripting uses a subset of Lua so some simple math and programming operations can be performed before generating the string to command the display. See the [Display Scripting Wiki](https://github.com/joshwardell/CANserver/wiki/DisplayScripting) for detailed scripting and examples.
+An important item to configure after receiving a new CANServer or upgrading from firmware v1 to firmware v2 is to setup `Time Synchronization`.  This can be done through the Settings page in the WebUI.  There are presets to make it easy to configure for a Tesla Model 3/Y or a Model S/X, but if you are using the CANServer with a different vehicle then entering the correct information in the Time Synchronization settings will allow the CANServer to adjust its clock and synchronize based on the vehicle's clock.
 
-**Analysis Setup**
+---
 
-The Analysis Setup tab allows you to enter the CAN messages and signals for the CANserver to monitor and process. You can manually enter all the parameters for each signal, you can also copy the parameters to an array to be documented elsewhere. At any time you can also paste a signal array into the web page to automatically add the signal. Signals should be obtained from a DBC file (or ask me).
+### WebUI
+- [Status](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Status) -- The status tab displays information about the current state of the CANServer.
+- [Scripting](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting) -- The scripting tab allows you to build a script to react to values and control what is displayed on displays as well as the onboard IO
+- [Network](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Network) -- The networking tab allows configuration of both the internal and external wireless networks
+- [Analysis](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Analysis) -- The analysis tab allows to enter CAN messages and signals for the CANServer to monitor and process
+- [Logging](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Logging) -- The logging tab allows configuration of logging to an inserted SD card
+- [Settings](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Settings) -- The settings tab is where CAN interface to bus configuration can be set, as well as onboard IO settings and time synchronization details
 
-Each CAN signal parameters include its name, bus, the CAN message ID in hex, start bit, bit length, scale factor, offset, and signage, and endianness (is that a word?). The last received value is shown on the right. You can instead click Force and enter a value, useful for debugging your script or display. Log will add it to an Analysis logfile. Finally there are buttons on the right to copy, save, and delete the signal.
+---
 
-**Logging**
+###External Apps
 
-The CANserver can log all CAN data at full speed to its SD card. Insert a microSD card when the CANserver is powered off then power back on.
-Log into the CANserver web interface and select the Logging page. There are three log options:
-* rawlog will save ALL can messages to the SD card, and grow in size VERY quickly
-* intervallog saves the last of each message once per selected interval (like once every 5 seconds), saving space. This is ideal for continuous set & forget logging.
-* analysis log saves only the signals checked to log on the Analysis tab
+The CANserver can transmit all CAN data live to phone and computer applications at high speed over WiFi. It emulates the Panda protocol and can therefore be used instead of a bluetooth OBD adapter. You must first connect to the CANserver wifi with your phone (as above), then configure the app to connect to 192.168.4.1 with Panda protocol.
 
-Logs can be started by checking the log type and selecting Save. If data is received, you should see the file size increase.
-Stop logs by unchecking and selecting Save.
-Next to each log is a button to download the log over the browser (slow transfer speed is normal) and a button to delete the file.
+Supporting applications include:
+[TesLAX](https://teslax.app) - iOS live data visualization with logging and advanced features
+[ScanMyTesla](https://www.scanmytesla.com) - Popular iOS and Android app for Tesla data visualization
+[SavvyCAN](https://www.savvycan.com) - Extremely power desktop CAN analysis app. Please use [this custom build](https://github.com/pyjamasam/SavvyCAN/actions) for full CANserver support.
 
-Log files can be opened by [SavvyCAN](https://www.savvycan.com) for analysis or conversion to other log formats such as Vector ASC. You may need our custom-built version of [SavvyCAN with CANserver support](https://github.com/pyjamasam/SavvyCAN/actions).
+---
 
-**Phone Apps**
+## Firmware Installation
 
-The CANserver emulates the Panda protocol and can therefore be used instead of a bluetooth OBD adapter with apps that support it such as [TesLAX](https://teslax.app). You must first connect to the CANserver wifi with your phone (as above), then configure the app to connect to 192.168.4.1 with Panda protocol.
+### Upgrading
+#### Upgrading from an older firmware v2 release
 
-## Hardware overview
+The CANServer supports upgrading via it's web interface. There are two methods that can be used.  Both are available from the Status page.
+1. **Automatic Updates**
 
-CANserver is based around a powerful common ESP32 board and has hardware to run off automotive 12 volts, a CAN network tranceiver (configured to only receive for safety), connectors for various CAN connections, and a microSD card slot. The latest v2 board can optionally support a second CANbus and read from two busses simultaneously. A power switch disconnects the rest of the CANserver from 12v power (as well as the switched CAN output power). The case is secured with four small phillips screws which can be removed to open and make connections.
+    By clicking the "Check for Update" button the CANServer will check for an update from the internet.  For this feature to work you need to be using a browser on a device that has access to both the CANServer **AND** the Internet.  This can be done for example, by connecting to the CANServer's private WiFi network and having a cellular connection at the same time on your phone. Or connecting via through your home network WiFi. 
 
-**CANserver V2**
+    The CANServer does **NOT** connect to the internet.  Only the browser on the device you are using to perform the update does.
 
-![CANserver V2](https://github.com/joshwardell/CANserver/raw/master/docs/img/server2features.jpg)
+2. **Manual Updates**
 
-Version two of the CANserver board adds support for an optional second CAN bus daughter card, a push/pull microSD slot, 3.3V IO, and various fixes. Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock). The main CAN bus connector is on the lower left, and is common with the center yellow chassis connector (including 12v power) if present. The secondary CAN bus connector is on the top left, and does not power the board.
+    Manual Updates can be performed by downloading the required files from the [releases](https://github.com/joshwardell/CANserver/releases) section of `Github`.  
 
-**CANserver V1** 
+    Once you have obtained the files you can then upload them to the CANServer, and it will perform the update.
+    
+    Manual Updates are made up the following files:
+    - `CANServer-OTA.zip` 
+      - This is the preferred file to use to perform a manual update. It contains both the firmware and the updated WebUI.
 
-![CANserver V1](https://github.com/joshwardell/CANserver/raw/master/docs/img/serverfeatures.jpg)
+    **or**
 
-The first version of the CANserver board was designed to suport a number of different CAN harnesses and connections, as well as other expansion. There are two configuration resistor pads; RIO15 is used to configure as "CANServer2" SSID at startup so that two CANservers can be installed on two different CANbusses simultaneously. There is space to add your own pushbutton inputs, LED outputs, and I2C connector.
+    - `CANServer-OTA-Firmware.bin`
+      - This is only the firmware.  It is usually better to use the combo update zip file.
+    - `CANServer-OTA-WebUI.bin`
+      - This is only the WebUI.  It is usually better to use the combo update zip file.
+    - `CANServer-OTA-Data.bin`
+      - This is only the default analysis items and script.  You can use this if you want to reset things back to the default state.  This file is not included in the combo update zip file.
 
-The microSD slot is the older hinge type. It may be easier to remove the ESP32 board. The top metal must be slid inward to unlock, then hinge upward. Place the microSD card in the slot, making sure it is properly aligned. Close the hinge, then slide it back outward to lock.
 
-Note a leg is purposely bent on the ESP32 board so it does not go into the socket. I found out the hard way that adding a 5v input there for the alternate board power is bad with 3.3V GPIO. Make sure the ESP32 board is in the rightmost 19 pin sockets (the 20-pin sockets are common stock)
+#### Upgrading from a firmware v1 release
 
-## Software updates
+To upgrade from a firmware v1 release you will have to perform a two stage upgrade process and install an "upgrade helper" firmware to move between the firmware v1 release and a firmware v2 release.
 
-CANserver softare can be updated easily through its web interface. Download the appropriate OTA .bin files from this Github repo and click update.... (To be completed)
+From `Github` obtain the `web-firmware.bin` file (this is the first stage upgrade file) - You can find the file [here](https://github.com/joshwardell/CANserver/raw/main/tools/web-firmware.bin)
 
-## Development
+Then you can upload that file to the CANServer running firmware v1 via the OTA web interface.
+Once that update has been applied the CANServer will restart and will be broadcasting a new wireless SSID.
 
-Please refer to the [Flashing and Development wiki](https://github.com/joshwardell/CANserver/wiki/Flashing-and-Development) for more details on how to build the firmware and flash via USB.
+You can then connect to the `CANserver-Upgrade` access point with the password `JWcanServer-Upgrade` (this is a temporary SSID and password, and is only used during this two stage upgrade process)
 
-Feb 6, 2021
+Once connected to this new wireless network you can then return to the CANServer web page (http://192.168.4.1) and continue with the next stage of upgrading.  
+*Be sure to reload the page if you are using the same browser window from the initial step as the CANServer uses the browser cache for performance reasons.  You can ensure that you are loading an uncached version by holding down the `ctrl` (windows/linux) or `command` (macos) key while clicking reload*
+
+Once loaded you should be presented with a page titled `CANServer - v1 to v2 Upgrade`.  At this point you can then use the three Manual Update files (`CANServer-OTA-Firmware.bin`, `CANServer-OTA-WebUI.bin`, `CANServer-OTA-Data.bin` - be sure you select all three of them at the same time) and update to the firmware v2 code.
+
+### Factory Install
+If you wish to perform a factory install of the firmware v2 code you can do so by obtaining then `CANServer-USB-Factory.bin` file the [releases](https://github.com/joshwardell/CANserver/releases) section of `Github`.
+
+You can then flash that binary file to the CANServer via USB using either ESPTool (if you have it available) or by using the latest version of nodemcu-pyflasher (https://github.com/marcelstoer/nodemcu-pyflasher).
+
+The `CANServer-USB-Factory.bin` file contains a full flash image for the ESP processor.  It will reset and default all options and erase any and all customizations.
+
+---
+
+## Internal CAN Frames
+The CANServer produces a number of internal status CAN frames that can be consumed both via a network connection or logged into log files when enabled.
+
+Some examples of the data available is the CAN interface data rates, memory statistics, network statistics, and logging statistics.
+
+All CAN frames are tagged with a Bus ID of 15 so they don't interfere with data captured on any of the hardware interfaces.  Both via a network connection or in log files the frames can be identified by this specific Bus ID.
+
+The details of these internal CAN frames can be found in the a DBC file located [here](https://github.com/joshwardell/CANserver/tree/master/tools/CANServer.dbc)
+
+April 2, 2021
