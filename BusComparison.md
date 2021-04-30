@@ -9,7 +9,7 @@ Updated with firmware 2020.24 - Tesla can and does change signals with each firm
 ```
 V C ID  signals
 X X 00C UI audio display
-X X 04F GPS loc
+  X 04F GPS loc
   X 101 RCM pitch roll yaw
 X X 108 Rear Tourqe -diff?
   X 111 RCM lat lon vert accel
