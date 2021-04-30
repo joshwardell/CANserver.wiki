@@ -43,7 +43,7 @@ X   352 BMS energy remaining full
 X X 399 DAS BSD speedlimit
 X   3A1 VCfront driverpresent
 X   3D8 elevation
-X X 3D9 GPS heading speed limit
+  X 3D9 GPS heading speed limit
 X X 3FE brake T
 X X 7FF GTW config
 
