@@ -8,7 +8,7 @@ Most of the time, the server can simply send the value and unit to display in th
 
 will display 88.0MPH:
 
-![88mph](https://github.com/joshwardell/CANserver/raw/master/docs/img/88mph.jpg)
+![88mph](https://github.com/joshwardell/CANserver/blob/main/docs/img/88mph.jpg)
 
 Note that mode-0 values are divided by 10 with decimal and negative automatically drawn, and units start from the bottom-right corner so are sent in reverse order.
 

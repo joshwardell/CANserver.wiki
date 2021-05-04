@@ -9,7 +9,7 @@ Updated with firmware 2020.24 - Tesla can and does change signals with each firm
 ```
 V C ID  signals
 X X 00C UI audio display
-X X 04F GPS loc
+  X 04F GPS loc
   X 101 RCM pitch roll yaw
 X X 108 Rear Tourqe -diff?
   X 111 RCM lat lon vert accel
@@ -43,7 +43,7 @@ X   352 BMS energy remaining full
 X X 399 DAS BSD speedlimit
 X   3A1 VCfront driverpresent
 X   3D8 elevation
-X X 3D9 GPS heading speed limit
+  X 3D9 GPS heading speed limit
 X X 3FE brake T
 X X 7FF GTW config
 
