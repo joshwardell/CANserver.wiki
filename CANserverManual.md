@@ -20,19 +20,23 @@ Firmware v2 is supported on **both** hardware v1 and v2
 
 CANserver should be connected to your CAN network with a supplied cable harness and potentially a 3rd party harness. This depends on the car you are connecting to. Use the [Bus Comparison wiki](https://github.com/joshwardell/CANserver/wiki/BusComparison) to help choose which bus to connect to.
 
+**Standard OBDII**
+
+CANserver offers dual CANbus support through a standard OBD port present on most vehicles. Not all vehicles may have two CAN busses present. We may add documentation here for specific manufacturers as we add built-in support, but feel free to contribute!
+
 **Tesla 3/Y vehicle bus**
 
-Tesla's Vehicle bus has most motor, battery, and power data. Most Teslas will require a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [Amazon 2019](https://amzn.to/3dJ74P2) or [2018](https://amzn.to/2Mm6348), [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/), [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en), and [AliExpress](https://www.aliexpress.com/wholesale?&SearchText=tesla+obd). Unplug the car's console harness, plug the OBD adapter harness in between, then plug the CANServer into the OBD harness. The server and cables can be tucked underneath the opening under the console. A dual bus CANserver will have an extra long OBD harness so it can be plugged into chassis under the seat as well.
+Tesla's Vehicle bus has most motor, battery, and power data. Most Teslas will require a 3rd party OBD harness that plugs behind the center console. Note there are different harnesses for 2018 Model 3, and 2019+ Model Y and 3. Center console harnesses are available at [Amazon 2019](https://amzn.to/3dJ74P2) or [2018](https://amzn.to/2Mm6348), [GPS Tracking America](https://www.gpstrackingamerica.com/product-category/tesla-adapters/), [E-Mobility (Europe)](https://www.e-mobility-driving-solutions.com/produkt-kategorie/cable/?lang=en), and [AliExpress](https://www.aliexpress.com/wholesale?&SearchText=tesla+obd). Unplug the car's console harness, plug the OBD adapter harness in between, then plug the CANServer into the OBD harness. The server and cables can be tucked underneath the opening under the console. Only a signle CAN bus is present on this OBD harness, a north america 3/Y dual bus CANserver will have an extra long OBD harness so it can be plugged into chassis under the seat as well.
 
 **Tesla 3/Y chassis bus**
 
-The CANserver is designed to plug and play easily under the passenger seat for data on the chassis bus, which contains some UI and autopilot data. This may not be present in some european vehicles. Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use a zip tie etc to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this connection is present before ordering. If there is a problem with installation, you will get a passenger restraint error on the screen, double check connections.
+The CANserver is designed to plug and play easily under the passenger seat for data on the chassis bus, which contains some UI and autopilot data. Note this connection is not present on most European vehicles! Raise the seat to full height and look for a small box with a yellow connector. While the car is in Park, squeeze and pull to release the cable from the seat box. Plug it into the CANserver and plug the chassis pass-through cable into the seat box. Use a zip tie etc to mount the CANserver under the seat where it does not interfere with the seat moving. Please confirm this connection is present before ordering. If there is a problem with installation, you will get a passenger restraint error on the screen, double check connections.
 
 **[Watch the installation video here](https://www.youtube.com/watch?v=APzs6FwMl2E)**
 
 **Tesla S/X diagnostic connector**
 
-A custom harness may be available to plug the CANserver into the diagnostic connector in Model S and X vehicles, which contains both vehicle and chassis CAN busses. This is an open connector hidden behind the storage cubby at the front of the center console below the center display. 
+A custom harness is needed to plug the CANserver into the diagnostic connector in Model S and X vehicles, which contains both vehicle and chassis CAN busses. This is an open connector hidden behind the storage cubby at the front of the center console below the center display. Only the [Maxwell OBD harnesses](https://maxwellautotech.com/shop/) support passing both Vehicle and Chassis CAN busses through the dual CAN OBD canserver. Other harnesses may only support the single Vehicle bus.
 
 **Standard CAN DB9 connection**
 
