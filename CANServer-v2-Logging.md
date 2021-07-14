@@ -79,4 +79,4 @@ On windows you can do that by using the `type` command from the command line:\
 > `type R_0001-001.log > R_0001.log`<br>
 > `type R_0001-002.log >> R_0001.log`
 
-To decode raw or interval log files you can use a fork of [SavvyCAN](https://github.com/pyjamasam/SavvyCAN) that has support for the CANServer binary file format, or you can convert them to a ASC format using a [python script](https://github.com/joshwardell/CANserver/tree/main/tools/convertbinarytoasc.py) that is available.
+To decode raw or interval log files you can use [SavvyCAN](https://github.com/pyjamasam/SavvyCAN) that has support for the CANServer binary file format, or you can convert them to a ASC format using a [python script](https://github.com/joshwardell/CANserver/tree/main/tools/convertbinarytoasc.py) that is available.
