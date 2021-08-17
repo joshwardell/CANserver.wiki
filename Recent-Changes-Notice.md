@@ -1,5 +1,9 @@
-### Due to recent changes in firmware by Tesla, many may see their microDisplays turn black once they connect.
-### There is nothing wrong!
+## 2021:
+
+In 2021.12.x the motor torque messages that CANserver uses for displays were changed by Tesla. This will affect bargraphs and displays showing torque. Simple go to the Analysis page, find the 0x1D8 Rear Torque message, and set startbit to 21, length to 13, scale to 0.222, and offset to 0. Click the disk icon on the right to save the changes.
+
+
+## 2020:
 
 In 2020.40.x, Tesla moved the 0x00C UI message that was used to turn off the microDisplays with the center display.
 
