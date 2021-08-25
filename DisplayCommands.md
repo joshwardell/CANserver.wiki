@@ -45,7 +45,7 @@ While the microDisplay defaults to the full-height value display, there are othe
 - **1** Text display - prints text preceding the t in the string, font size s, color c, line-wrapped.
   - size 1 fits 17 characters x 5 lines, size 2 8char x 2lines, s3-5char x1, s4...
 - **5** left-scrolling graph of values v with color c on black
-  - pre-scale the value the 8-pixel display height, drawn from the bottom right
+  - pre-scale the value the 80-pixel display height, drawn from the bottom right
   - negative values will be drawn down from the top
 - **6** display left or right arrows with color c
   - value 0=none 1=left 2=right 3=both intended as an alternative to LEDs on extra boards for blindspot display etc
