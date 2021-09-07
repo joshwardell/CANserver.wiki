@@ -78,13 +78,13 @@ The same format packet can be used to remove applied filters as needed.  The onl
 
 A packet with a single byte:
 
-    0x18 - Cancel character
+    0x18 - Cancel character (the identifier for "clear filters")
 
 Can be used to clear all filters applied
 
 And inversely a packet with a single byte: 
 
-    0x0C - Form Feed character
+    0x0C - Form Feed character (the identifier for "send all frames")
 Can be used to send all can frames (causes the v2 protocol to behave similar to the v1 protocol)
 
 The sent packet format is the same as the v1 protocol.  Parsing should be handled the same way for any received data.
