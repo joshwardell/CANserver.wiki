@@ -7,11 +7,13 @@
 The Network screen allows you to view and make changes to the Networking related features of the CANServer
 
 ### Internal Wireless Connection
-![Internal](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/Internal.png)
+![Internal](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/Internal-2.1.png)
 
 The Internal Wireless Connection section shows the current status (and IP) of the internal private wireless network.
 
 You can also change the SSID and Password used for the internal private wireless connection.  *Note that if you change from the defaults you will not be able to use microDisplays as they are hard coded to use the default credentials*
+
+The Hostname parameter lets you change the name that the CANServer will advertise.  CANServer uses mDNS (zeroconf, bonjour) to broadcast some defined services (_panda._udp., _http._tcp.) so that clients and browsers that support mDNS resolution can easily and automatically connect.
 
 There is reset button that will allow you to revert to the default credentials if you have changed them.
 
@@ -35,6 +37,27 @@ When one of these networks is found the CANServer will attempt to connect to it 
 You can delete an previously added connection by using the delete button associated with the SSID you wish to delete.
 
 If you wish to change the password of an already configured SSID you will need to delete it and re-add it.
+
+As of firmware version 2.1 the CANServer can also call a webhook url when a connection is established to a configured SSID.  
+
+This webhook call can be used to notify an external service of the presence of a CANServer on the network.  And example use-case is that log files can then be automatically downloaded when the CANServer has connected to a network.
+
+The webhook will be a HTTP POST to the provided URL.  The payload of that POST has the following details:
+
+### Headers
+```
+User-Agent: CANServer
+Content-Type: application/json
+```
+### Body
+```
+{
+    "IP":"172.20.20.55",
+    "Name":"CANServer-DDesk"
+}
+```
+
+The IP and Name parameters in the body are populated based on the obtained IP address and the configured Hostname.
 
 ---
 
