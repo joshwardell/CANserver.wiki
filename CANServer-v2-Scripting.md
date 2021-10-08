@@ -5,7 +5,7 @@
 ## Scripting Screen
 
 The Scripting screen is where you can edit the processing script that the CANServer runs.
-You can analyse values, process data, check inputs, toggle outputs, and generate data for microDisplays using a single unified script.  The scripting language used by the CANServer is [LUA](https://www.lua.org/manual/5.3/).
+You can analyse values, process data, check inputs, toggle outputs, and generate data for microDisplays using a single unified script.  The scripting language used by the CANServer is [Lua](https://www.lua.org/manual/5.3/).
 
 The scripting screen is made up of two sections.  The status area and the script area.
 
@@ -22,10 +22,10 @@ If an error has occurred (either a syntax error or a runtime error) then the CAN
 The script area is where you edit all your code.  When you are happy with the script and want to save it you can click the `Save` button or use the keyboard shortcut of `ctrl+s` (windows) or `command+s` (macos).
 
 ![Completion](https://github.com/joshwardell/CANserver/raw/main/docs/img/Scripting/CommandCompletion.png)
-As of firmware version 2.1 the script editor supports syntax highlighting as well as command completion for supported LUA functions.
+As of firmware version 2.1 the script editor supports syntax highlighting as well as command completion for supported Lua functions.
 
 ### Available Script Functions
-The CANServer provides a mostly complete LUA implementation.  A number of methods have been disabled that don't apply (like file IO as an example), but most of the standard LUA methods are usable.
+The CANServer provides a mostly complete Lua implementation.  A number of methods have been disabled that don't apply (like file IO as an example), but most of the standard Lua methods are usable.
 
 There are also a number of custom methods provided to interact with the various parts of the CANServer.
 
