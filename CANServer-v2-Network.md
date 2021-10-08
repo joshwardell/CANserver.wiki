@@ -26,7 +26,7 @@ For clients that support the [CANServer identity protocol](https://github.com/jo
 ---
 
 ### External Wireless Connection
-![External](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/External.png)
+![External](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/External-2.1.png)
 
 The External Wireless Connection section allows you to configure multiple external wireless networks that the CANServer will attempt to connect to. (You could configure home and work as an example).
 
