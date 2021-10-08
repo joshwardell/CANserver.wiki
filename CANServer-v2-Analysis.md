@@ -9,7 +9,7 @@ The Analysis screen lets you configure the CANServer's onboard CAN frame decodin
 Any values that are decoded can be used via the [scripting](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting) system, and through the scripting system can be sent to microDisplays.
 
 ### Screen Overview
-![Overview](https://github.com/joshwardell/CANserver/raw/main/docs/img/Analysis/Overview.png)
+![Overview](https://github.com/joshwardell/CANserver/raw/main/docs/img/Analysis/Overview-2.1.png)
 
 Each Analysis item is made up of the following parameters:\
 (Most of these parameters can be sourced from a DBC file that matches the CAN network you have connected the CANServer to)
@@ -23,7 +23,8 @@ Each Analysis item is made up of the following parameters:\
 
 * **Frame ID**
 
-  This is the CAN frame's Id.
+  This is the CAN frame's Id.\
+  When associated with a multiplexed signal the 2nd text box in the Frame ID is used for the multiplexor match value.
 
 * **Start Bit**
 
@@ -56,7 +57,21 @@ There are also 2 options that can be applied to each Analysis Item
 
 * **Force**
 
-  The force option allows a temporary override of the decoded value.  Once this option is enabled (and the row is saved) it will allow setting of the value through the web interface.  The Value display will change to an input box and entering a value and hitting enter will apply the forced value.  Forced values will only be active until the CANServer restarts.
+  The force option allows a temporary override of the decoded value.  Once this option is enabled (and the row is saved) it will allow setting of the value through the web interface.  The Value column will change to an input box and entering a value and hitting enter will apply the forced value.  Forced values will only be active until the CANServer restarts.
+
+* **Value**
+
+  The Value column shows the last value that was decoded.  The display will update every 2 seconds and show a new value.  Depending on the rate that a signal is being sent on the CAN busses this value may not reflect the present value as it is updated in the browser infrequently.  The text colour will reflect the age of the value as the time of update.  An age of <= 1 second will be displayed in Green, > 1 second and < 5 seconds will display in Yellow, and > 5 seconds will display in Red
+
+### Multiplexed Analysis Items
+![Multiplexed Signal](https://github.com/joshwardell/CANserver/raw/main/docs/img/Analysis/Multiplexed.png)
+
+As of firmware version 2.1 you can add multiplexed signals.\
+The Analysis Item row is split into two sub rows.
+The first sub row has the signal definition for the multiplexor signal.  This is the signal that tells you what multiplexed data the CAN frame has.\
+The second sub row has the match value and the signal definition for the multiplexed signal.\
+\
+When the multiplexor signal is decoded and its value matches the match value then the multiplexed signal is decoded and assigned to the Analysis Item.
 
 ### Editing Analysis Items
 
@@ -75,6 +90,8 @@ To delete an Analysis Item you can click the `delete` icon for its row.  After y
 ![New Row](https://github.com/joshwardell/CANserver/raw/main/docs/img/Analysis/NewRow.png)
 
 To Add new items you can click the `New Item` button.  This will add a new row to the table that will be highlighted in a shade of green.  You can then fill in the parameters and save it using the `save` icon.
+
+Multiplexed signals can be created by clicking on the `New Multiplexed Item` button.  This will add a new item that can have both the multiplexor and multiplexed signal details to.
 
 ### Importing/Exporting Analysis Items
 
