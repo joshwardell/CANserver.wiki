@@ -18,8 +18,11 @@ If an error has occurred (either a syntax error or a runtime error) then the CAN
 ![Status Bad](https://github.com/joshwardell/CANserver/raw/main/docs/img/Scripting/Status_Bad.png)
 
 ### Script Area
-![Overview](https://github.com/joshwardell/CANserver/raw/main/docs/img/Scripting/Overview.png)
+![Overview](https://github.com/joshwardell/CANserver/raw/main/docs/img/Scripting/Overview-2.1.png)
 The script area is where you edit all your code.  When you are happy with the script and want to save it you can click the `Save` button or use the keyboard shortcut of `ctrl+s` (windows) or `command+s` (macos).
+
+![Completion](https://github.com/joshwardell/CANserver/raw/main/docs/img/Scripting/CommandCompletion.png)
+As of firmware version 2.1 the script editor supports syntax highlighting as well as command completion for supported LUA functions.
 
 ### Available Script Functions
 The CANServer provides a mostly complete LUA implementation.  A number of methods have been disabled that don't apply (like file IO as an example), but most of the standard LUA methods are usable.
