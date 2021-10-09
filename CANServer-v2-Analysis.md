@@ -61,7 +61,7 @@ There are also 2 options that can be applied to each Analysis Item
 
 * **Value**
 
-  The Value column shows the last value that was decoded.  The display will update every 2 seconds and show a new value.  Depending on the rate that a signal is being sent on the CAN busses this value may not reflect the present value as it is updated in the browser infrequently.  The text colour will reflect the age of the value as the time of update.  An age of <= 1 second will be displayed in Green, > 1 second and < 5 seconds will display in Yellow, and > 5 seconds will display in Red
+  The Value column shows the last value that was decoded.  The display will update every 2 seconds and show a new value.  Depending on the rate that a signal is being sent on the CAN busses this value may not reflect the present value as it is updated in the browser infrequently.  The text colour will reflect the age of the value as the time of update.  An age of <= 1 second will be displayed in Green, > 1 second and <= 5 seconds will display in Yellow, and > 5 seconds will display in Red
 
 ### Multiplexed Analysis Items
 ![Multiplexed Signal](https://github.com/joshwardell/CANserver/raw/main/docs/img/Analysis/Multiplexed.png)

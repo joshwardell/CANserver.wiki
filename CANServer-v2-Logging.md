@@ -72,10 +72,10 @@ All files with the same type identifier prefix and log file number are part of t
 
 Binary log files (Raw logs and Interval logs) can be combined after the fact by simply concatenating them together.  
 
-On macos and linux you can do that by using the `cat` command from the command line:\
+On macos and linux you can do that by using the `cat` command from the command line:
 >`cat R_0001-001.log R_0001-002.log > R_0001.log`
 
-On windows you can do that by using the `type` command from the command line:\
+On windows you can do that by using the `type` command from the command line:
 > `type R_0001-001.log > R_0001.log`<br>
 > `type R_0001-002.log >> R_0001.log`
 
@@ -85,5 +85,8 @@ To decode raw or interval log files you can use [SavvyCAN](https://github.com/py
 ### Quick Logging Control Screen
 ![Mode](https://github.com/joshwardell/CANserver/raw/main/docs/img/Logging/Quick-TesLax.png)
 
-As of firmware version 2.1 there is a Quick Logging Control Screen that is accessible via a special URL.  If you go to http://canserver.local/logs/quick you can easily and quickly switch between logging modes.  This URL is accessible from any browser on any device (image above shows the screen being used through [tes•LAX's](https://teslax.app) Web Page feature) that is either connected to the CANServer's internal network  or through the external network connection if that is configured.\
+As of firmware version 2.1 there is a Quick Logging Control Screen that is accessible via a special URL.\
+\
+Visiting http://canserver.local/logs/quick you can easily and quickly switch between logging modes.  This URL is accessible from any browser on any device (image above shows the screen being used through [tes•LAX's](https://teslax.app) Web Page feature) that is either connected to the CANServer's internal network  or through the external network connection if that is configured.\
+\
 The Quick Logging Control Screen also allows easy marking of log files.  By clicking the `Mark` button a mark is added to the log file that can be reviewed at a later time.  This feature is helpful when trying to track down messages and signals that correlate to real world actions.
