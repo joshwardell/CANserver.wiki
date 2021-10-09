@@ -84,3 +84,9 @@ As an example if the CANServer is receiving a CAN frame at a rate of 10Hz (so 10
 This allows tuning of the connection details so as to achieve an acceptable update rate in the client, but limit the network traffic and processing requirements to as little as possible.
 
 When using a Panda v2 protocol compatible client (such as [tes•LAX](https://teslax.app)) the interval can be left at 0 as the Panda v2 protocol supports filtering which results in drastically reduced network traffic.
+
+---
+
+### WebSocket Connection
+
+Full details for the websocket support are detailed fully [here](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-WebSocket)
