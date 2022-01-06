@@ -21,6 +21,7 @@ There is reset button that will allow you to revert to the default credentials i
 
 ### Internal Wireless Clients
 ![Internal Clients](https://github.com/joshwardell/CANserver/raw/main/docs/img/Network/Internal_Clients.png)
+
 This section shows all the associated clients on the internal private wireless connection.  Both the MAC address and IP address are shown.
 
 ---
