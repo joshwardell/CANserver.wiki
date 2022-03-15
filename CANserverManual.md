@@ -87,7 +87,8 @@ The CANserver can transmit all CAN data live to phone and computer applications 
 Supporting applications include:
 * [TesLAX](https://teslax.app) - iOS live data visualization with logging and advanced features
 * [ScanMyTesla](https://www.scanmytesla.com) - Popular iOS and Android app for Tesla data visualization
-* [SavvyCAN](https://www.savvycan.com) - Extremely power desktop CAN analysis app. Please use [this custom build](https://github.com/pyjamasam/SavvyCAN/actions) for full CANserver support.
+* [SavvyCAN](https://www.savvycan.com) - Extremely power desktop CAN analysis app.
+* [CANdash.app](https://candash.app/) - Android based instrument cluster.
 
 ---
 
