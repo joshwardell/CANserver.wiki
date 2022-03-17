@@ -62,9 +62,9 @@ There are 4 types of logging that the CANServer supports.
 The Files area shows some total and free space details about the inserted micro SD card as well as allowing you to re-format the SD card.
 
 Also displayed is the list of log files laid out in a tree.  
-Each type of log file is shown and you can expand the tree by clicking the arrow to the left of the log type header.
+Each type of log file is shown and when log files are available in a log type section you can expand the tree by clicking the arrow to the left of the log type header.
 
-Once expanded logs can be deleted or downloaded.  
+Once expanded logs can be deleted (red circle with a line through it) or downloaded (blue downward pointing arrow).  
 
 Logs file names are made up of a initial type identifier prefix (R = Raw, I = Interval, and F = Filtered), then a log file number (that increments continuously till all files are deleted - each time a new log is started the CANServer will select the next available number), and then finally a segment number (the CANServer will split logs at 20MB) and each time a split happens the segment number will increment.
 
