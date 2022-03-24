@@ -123,6 +123,7 @@ The CANServer supports upgrading via it's web interface. There are two methods t
     - `CANServer-OTA-Data.bin`
       - This is only the default analysis items and script.  You can use this if you want to reset things back to the default state.  This file is not included in the combo update zip file.
 
+  V1 and V2 use Silabs USB uart, drivers are [here](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
 
 #### Upgrading from a firmware v1 release
 
