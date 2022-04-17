@@ -67,7 +67,7 @@ To apply filters the client can send a udp packet with the following content:
 
 Bus id can be 0, 1, or 0xff.  When 0xff is used then the frame id will be matched on any bus.
 
-A maximum of 48 bus id/frame id pairs can be sent per packet.  If more filters need to be applied another filter packet can be sent.
+A maximum of 43 bus id/frame id pairs can be sent per packet.  If more filters need to be applied another filter packet can be sent.
 
 The same format packet can be used to remove applied filters as needed.  The only difference is the identifier byte at the start of the packet.  To remove the udp packet should be like the following:
 
