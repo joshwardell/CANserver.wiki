@@ -50,7 +50,7 @@ Subscribe
 Unsubscribe
 ```
 {
-    "t": "unsub",
+    "t": "usub",
     "p": {
         "l": "<LuaVariableName>"
     }
