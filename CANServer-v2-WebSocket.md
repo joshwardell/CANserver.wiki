@@ -18,6 +18,7 @@ Clients can subscribe (and unsubscribe) to Analysis Items, Lua Variables, and Di
 Subscribed values will be sent at a maximum rate of 25Hz.
 
 ### Analysis Items
+- https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Analysis
 #### Subscribe payload:
 ```
 {
@@ -38,6 +39,7 @@ Subscribed values will be sent at a maximum rate of 25Hz.
 ```
 
 ### LUA Variables
+- https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting#variable-methods
 #### Subscribe payload:
 ```
 {
@@ -58,6 +60,7 @@ Subscribed values will be sent at a maximum rate of 25Hz.
 ```
 
 ### Display Strings
+- https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Scripting#microdisplay-methods
 #### Subscribe payload:
 ```
 {
