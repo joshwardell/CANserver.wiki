@@ -13,11 +13,12 @@ The CANServer will send a PING frame every 3 seconds.  Clients are required to r
 The CANServer uses a simple subscribe/publish protocol.
 All frames passed back and forth are of the TEXT type, with json payloads
 
-Clients can subscribe (and unsubscribe) to both Analysis Items and Lua Variables.  When any of the subscribed items is updated the CANServer will send the changed value to all subscribed clients.
+Clients can subscribe (and unsubscribe) to Analysis Items, Lua Variables, and Display Strings.  When any of the subscribed items are updated the CANServer will send the changed value to all subscribed clients.
 
 Subscribed values will be sent at a maximum rate of 25Hz.
 
-The subscription payload (for Analysis Items) is as follows:
+### Analysis Items
+#### Subscribe payload:
 ```
 {
     "t": "sub",
@@ -26,7 +27,7 @@ The subscription payload (for Analysis Items) is as follows:
     }
 }
 ```
-To unsubscribe from the same Analysis Item the json payload is as follows:
+#### Unsubscribe payload:
 ```
 {
     "t": "unsub",
@@ -36,9 +37,8 @@ To unsubscribe from the same Analysis Item the json payload is as follows:
 }
 ```
 
-Lua Variables are handled in the same way (but with a slight differentiation in the json payload):
-
-Subscribe
+### LUA Variables
+#### Subscribe payload:
 ```
 {
     "t": "sub",
@@ -47,12 +47,32 @@ Subscribe
     }
 }
 ```
-Unsubscribe
+#### Unsubscribe payload:
 ```
 {
     "t": "usub",
     "p": {
         "l": "<LuaVariableName>"
+    }
+}
+```
+
+### Display Strings
+#### Subscribe payload:
+```
+{
+    "t": "sub",
+    "p": {
+        "d": "<DisplayId (0-3)>"
+    }
+}
+```
+#### Unsubscribe payload:
+```
+{
+    "t": "usub",
+    "p": {
+        "d": "<DisplayId (0-3)>"
     }
 }
 ```
