@@ -1,1 +1,22 @@
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis eu leo tincidunt, ultrices enim egestas, maximus massa. Curabitur rhoncus enim vel augue facilisis commodo. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vulputate interdum aliquam. Etiam sit amet libero eget ex vestibulum tempor. Nunc luctus varius eleifend. Curabitur nec lectus blandit, viverra felis quis, rutrum mi. Curabitur ullamcorper finibus diam sed fermentum. Vestibulum libero enim, ultricies sed diam non, tincidunt maximus enim. Sed non nibh quis felis blandit lacinia id sed nisl. Nullam condimentum, ex et convallis iaculis, quam tortor tincidunt ipsum, sed pretium enim lectus vel nisi. Fusce sollicitudin eget felis in ultricies. Morbi non velit vitae nibh tristique pretium. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Morbi bibendum eu urna a iaculis. Etiam blandit malesuada vestibulum.
+# Firmware v2 Manual
+
+[Manual Root](https://github.com/joshwardell/CANserver/wiki/CANServerManual)
+
+## Client Identification Protocol
+
+When a client device wants to register with a CANServer it can make a HTTP POST request to http://192.168.4.1/network/internal/associate
+
+The payload of this request should contain the following json:
+```
+{
+    "name":"Client's Friendly Name",
+    "settings":"proxy"
+}
+```
+The payload should be tagged with a `Content-Type` of `application/json`
+
+The CANServer will respond with a HTTP 200 status code if all goes well.  Any other status code is indicative of an error.
+
+The `settings` member of the above json payload currently only supports the `proxy` value.  This will cause the CANServer to proxy connections from its external network to the internal network to this specific client.  This will also trigger an additional icon to be displayed next to the client's friendly name on the [CANServer's Network tab](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Network#internal-wireless-clients). 
+
+If your client doesn't have any internal settings or doesn't need the proxy feature you can omit the `settings` member.
