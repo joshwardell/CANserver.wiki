@@ -24,6 +24,14 @@ There is reset button that will allow you to revert to the default credentials i
 
 This section shows all the associated clients on the internal private wireless connection.  Both the MAC address and IP address are shown.
 
+If a wireless client supports the CANServer Client Identification Protocol then other options may be available and displayed in this area.
+
+![Identified Client](https://github.com/joshwardell/CANserver/raw/main/docs/img/IdentifiedClients.jpg)
+
+An example is the Heated Steering Wheel Retrofit board.  It associates with the CANServer using the identification protocol which then causes the CANServer to display a configuration icon that can be used to access it's internal config.
+
+Further details on the identification protocol can be found: [here](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Client-Identification-Protocol)
+
 ---
 
 ### External Wireless Connection
