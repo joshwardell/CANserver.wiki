@@ -66,7 +66,7 @@ Subscribed values will be sent at a maximum rate of 25Hz.
 {
     "t": "sub",
     "p": {
-        "d": "<DisplayId (0-3)>"
+        "d": <DisplayId (0-3)>
     }
 }
 ```
@@ -75,7 +75,7 @@ Subscribed values will be sent at a maximum rate of 25Hz.
 {
     "t": "usub",
     "p": {
-        "d": "<DisplayId (0-3)>"
+        "d": <DisplayId (0-3)>
     }
 }
 ```
