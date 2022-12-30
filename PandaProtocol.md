@@ -44,11 +44,11 @@ Each can frame is packed as 16 bytes (even when the payload length is shorter th
 
 ## Enhanced protocol (what the CANServer calls v2)
 
-Because the CANServer can process a high rate of can frames per second and most client applications don't have a need for the full raw stream a enhanced version of the Panda protocol was created.
+Because the CANServer can process a high rate of can frames per second and most client applications don't have a need for the full raw stream an enhanced version of the Panda protocol was created.
 
 This enhanced protocol allows better control over the can frames delivered bu applying filters.
 
-To initiate a enhanced protocol (v2) session with the CANServer a client needs to send a udp packet containing a 'ehllo' string.  Similar to a v1 session, this packet needs to be sent every 5 seconds as a heartbeat.  The same timeout for disconnect applies as the v1 protocol.
+To initiate an enhanced protocol (v2) session with the CANServer a client needs to send a udp packet containing a 'ehllo' string.  Similar to a v1 session, this packet needs to be sent every 5 seconds as a heartbeat.  The same timeout for disconnect applies as the v1 protocol.
 
 When a new session is established with the CANServer using the v2 protocol an initial can frame is immediately sent to the client.  This can frame comes from the CANServer's internal bus (details about all of the internal can frames can be found [here](https://github.com/joshwardell/CANserver/wiki/CANserverManual#internal-can-frames)).  This initial ACK can frame (bus id 15, frame id 0x06) is a way to identify the CANServer as a v2 compatible server.  Sending a modified 'ehllo' initial packet will work with older v1 only clients as they don't strictly match the initial packet/heartbeat string.
 
