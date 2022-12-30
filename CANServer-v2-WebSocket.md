@@ -6,7 +6,7 @@
 
 As of firmware version 2.1 the CANServer supports clients subscribing to Analysis Items and Lua Variables.
 
-The websocket endpoint is: http://canserver.local/ws (Depending on what you have set the hostname to. Will always be <hostname>.local.  See [Network](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Network) for details on that).
+The websocket endpoint is: http://canserver.local/ws (Depending on what you have set the hostname to. Will always be &lt;hostname&gt;.local.  See [Network](https://github.com/joshwardell/CANserver/wiki/CANServer-v2-Network) for details on that).
 
 The CANServer will send a PING frame every 3 seconds.  Clients are required to respond with a PONG frame or the connection will be closed by the CANServer.  Clients can send PING frames and the CANServer will respond with PONG frames but this does not negate the need to respond to the CANServer's PINGs.
 
