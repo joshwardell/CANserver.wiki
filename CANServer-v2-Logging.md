@@ -22,7 +22,7 @@ There are 4 types of logging that the CANServer supports.
   Log all CAN frames from all connected and enabled interfaces.
   All CAN frames that are received by any of the CANServer's enabled interfaces will be logged.\
   The data will be logged in a custom binary format that has been optimized for both speed and size.\
-  To decode raw log files you can use [SavvyCAN](https://github.com/collin80/SavvyCAN) that has support for the CANServer binary file format, or you can convert them to a ASC format using a [python script](https://github.com/joshwardell/CANserver/tree/main/tools/convertbinarytoasc.py) that is available.
+  To decode raw log files you can use [SavvyCAN](https://github.com/collin80/SavvyCAN) that has support for the CANServer binary file format, or you can convert them to a ASC format using a [python script](https://github.com/joshwardell/CANserver/blob/main/tools/python3_module/convertbinarytoasc.py) that is available.
 
 * **Interval** 
   
