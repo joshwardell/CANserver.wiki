@@ -83,9 +83,10 @@ To decode raw or interval log files you can use [SavvyCAN](https://github.com/py
 
 
 ### Quick Logging Control Screen
-![Mode](https://github.com/joshwardell/CANserver/raw/main/docs/img/Logging/Quick-TesLax.png)
-
 As of firmware version 2.1 there is a Quick Logging Control Screen that is accessible via a special URL.\
+
+<img src="https://github.com/joshwardell/CANserver/raw/main/docs/img/Logging/Quick-TesLax.png" width="400px">
+
 \
 Visiting http://canserver.local/logs/quick you can easily and quickly switch between logging modes.  This URL is accessible from any browser on any device (image above shows the screen being used through [tes•LAX's](https://teslax.app) Web Page feature) that is either connected to the CANServer's internal network  or through the external network connection if that is configured.\
 \
